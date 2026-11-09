@@ -267,12 +267,8 @@ const columns = [
     filterFn: gteFilter,
     meta: { filterType: "gte" },
   }),
-  columnHelper.accessor("oldMin", {
-    header: "OLD MIN",
-    size: 84,
-    filterFn: gteFilter,
-    meta: { filterType: "gte" },
-  }),
+  // Old MIN is deliberately not a table column — it's still shown in the Overview tab, the detail
+  // panel and the CSV export.
   columnHelper.accessor("sumMin", {
     header: "SUM MIN",
     size: 85,
