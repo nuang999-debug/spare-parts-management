@@ -288,6 +288,12 @@ const columns = [
     filterFn: gteFilter,
     meta: { filterType: "gte" },
   }),
+  columnHelper.accessor("backorderQty", {
+    header: "SO",
+    size: 69,
+    filterFn: gteFilter,
+    meta: { filterType: "gte" },
+  }),
   columnHelper.accessor("provisionStatus", {
     header: "PROVISION",
     size: 92,
@@ -309,12 +315,6 @@ const columns = [
         </span>
       );
     },
-  }),
-  columnHelper.accessor("backorderQty", {
-    header: "SO",
-    size: 69,
-    filterFn: gteFilter,
-    meta: { filterType: "gte" },
   }),
   columnHelper.accessor("prQtyCurrent", {
     header: "PR QTY",
