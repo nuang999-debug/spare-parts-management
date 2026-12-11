@@ -15,6 +15,10 @@ import "./App.css";
 import "./redesign.css";
 
 const queryClient = new QueryClient();
+// The full items list is ~12 MB, so don't re-download it on every window focus or page switch.
+// Every edit in this app (PR QTY, clear PR, imports, packing rules) already refreshes it explicitly;
+// the 30-minute staleness only matters for changes made by someone else on another machine.
+queryClient.setQueryDefaults(["items"], { staleTime: 30 * 60 * 1000, retry: 1 });
 
 function App() {
   return (
