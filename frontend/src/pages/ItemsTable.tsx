@@ -295,7 +295,7 @@ const columns = [
     meta: { filterType: "gte" },
   }),
   columnHelper.accessor("provisionStatus", {
-    header: "PROVISION",
+    header: "PROV.",
     size: 92,
     filterFn: provisionFilter,
     meta: {
