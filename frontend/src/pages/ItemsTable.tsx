@@ -147,11 +147,14 @@ const historyColumns = Array.from({ length: 6 }, (_, i) =>
   })
 );
 
+// Default widths per NEXT column, as set by hand in the app (they differ by a few px on purpose).
+const NEXT_COLUMN_SIZES = [80, 78, 80, 78, 78, 76] as const;
+
 const nextColumn = (n: 0 | 1 | 2 | 3 | 4 | 5) =>
   columnHelper.accessor(`next${n}`, {
     id: `next${n}`,
     header: () => `NEXT-${n} ${thaiMonthLabel(n)}`,
-    size: 100,
+    size: NEXT_COLUMN_SIZES[n],
     filterFn: gteFilter,
     meta: { filterType: "gte", label: () => `NEXT-${n} ${thaiMonthLabel(n)}` },
     cell: (info) => {
@@ -206,7 +209,7 @@ const columns = [
   columnHelper.accessor((row) => shortageMonth(row), {
     id: "shortage",
     header: () => tr("ขาดเดือน", "Short in"),
-    size: 74,
+    size: 64,
     filterFn: shortageFilter,
     sortUndefined: "last",
     meta: {
@@ -234,7 +237,7 @@ const columns = [
   }),
   columnHelper.accessor("category", {
     header: "CAT",
-    size: 64,
+    size: 58,
     filterFn: "equalsString",
     meta: { filterType: "select" },
     cell: (info) => <span className="cat-cell">{info.getValue() ?? "—"}</span>,
@@ -249,21 +252,21 @@ const columns = [
   }),
   columnHelper.accessor("avgMonth", {
     header: "AVG/M",
-    size: 78,
+    size: 63,
     filterFn: gteFilter,
     meta: { filterType: "gte" },
     cell: (info) => info.getValue()?.toFixed(1) ?? "-",
   }),
   columnHelper.accessor("avgMonth6", {
     header: "AVG/M6",
-    size: 72,
+    size: 64,
     filterFn: gteFilter,
     meta: { filterType: "gte" },
     cell: (info) => <span className="avg-month6-cell">{info.getValue()?.toFixed(1) ?? "-"}</span>,
   }),
   columnHelper.accessor("leadTimeDays", {
     header: "LEAD TIME",
-    size: 80,
+    size: 63,
     filterFn: gteFilter,
     meta: { filterType: "gte" },
   }),
@@ -271,32 +274,32 @@ const columns = [
   // panel and the CSV export.
   columnHelper.accessor("sumMin", {
     header: "SUM MIN",
-    size: 85,
+    size: 59,
     filterFn: gteFilter,
     meta: { filterType: "gte" },
     cell: (info) => <span className="sum-min-cell">{info.getValue() ?? "-"}</span>,
   }),
   columnHelper.accessor("poQty", {
     header: "PO N0",
-    size: 87,
+    size: 50,
     filterFn: gteFilter,
     meta: { filterType: "gte" },
   }),
   columnHelper.accessor("stockQty", {
     header: "STOCK N0",
-    size: 88,
+    size: 65,
     filterFn: gteFilter,
     meta: { filterType: "gte" },
   }),
   columnHelper.accessor("backorderQty", {
     header: "SO",
-    size: 69,
+    size: 46,
     filterFn: gteFilter,
     meta: { filterType: "gte" },
   }),
   columnHelper.accessor("provisionStatus", {
     header: "PROV.",
-    size: 92,
+    size: 53,
     filterFn: provisionFilter,
     meta: {
       filterType: "select",
@@ -318,7 +321,7 @@ const columns = [
   }),
   columnHelper.accessor("prQtyCurrent", {
     header: "PR QTY",
-    size: 100,
+    size: 62,
     filterFn: gteFilter,
     meta: { filterType: "gte" },
     cell: (info) => (
