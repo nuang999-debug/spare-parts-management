@@ -492,6 +492,8 @@ select:focus {
 
 /* display:block + negative margin so the tint fills the whole <td> box (matches original,
    which paints background on the <td> itself) instead of just hugging the span's text. */
+.hist-high,
+.hist-low,
 .hist-spike,
 .sum-min-cell {
   display: block;
@@ -508,11 +510,22 @@ select:focus {
   color: var(--text-muted2);
 }
 
-/* The only colored month: a one-off spike that inflates AVG/M6 (see lib/salesSpike.ts). */
+/* A month against AVG/M: well above, well below. The tints are each theme's own green and red. */
+.hist-high {
+  color: var(--success);
+  background: color-mix(in srgb, var(--chart-good) 15%, transparent);
+}
+
+.hist-low {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--chart-bad) 11%, transparent);
+}
+
+/* One-off spike that inflates AVG/M6 (see lib/salesSpike.ts); wins over "well above". */
 .hist-spike {
   color: var(--warning);
   font-weight: 600;
-  background: color-mix(in srgb, var(--chart-warn) 16%, transparent);
+  background: color-mix(in srgb, var(--chart-warn) 26%, transparent);
 }
 
 .avg-month6-cell {

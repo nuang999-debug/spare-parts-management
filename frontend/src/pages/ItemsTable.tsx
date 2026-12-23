@@ -145,8 +145,17 @@ const historyColumns = Array.from({ length: 6 }, (_, i) =>
     cell: (info) => {
       const value = info.getValue();
       if (value == null) return "-";
-      const isSpike = findSalesSpike(info.row.original.usageHistory)?.monthIndex === info.row.original.usageHistory[i]?.monthIndex;
-      return isSpike ? <span className="hist-spike">{value}</span> : value;
+      const { avgMonth, usageHistory } = info.row.original;
+      const avg = avgMonth ?? 0;
+      const cls =
+        findSalesSpike(usageHistory)?.monthIndex === usageHistory[i]?.monthIndex
+          ? "hist-spike"
+          : avg > 0 && value > avg * 1.2
+            ? "hist-high"
+            : avg > 0 && value < avg * 0.7
+              ? "hist-low"
+              : "";
+      return <span className={cls}>{value}</span>;
     },
   })
 );
