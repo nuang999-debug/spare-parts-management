@@ -12,6 +12,7 @@ import {
 } from "../api/sales";
 import { getLang, tr, useLang } from "../lib/i18n";
 import { thaiMonthLabel, thaiMonthLabelTh } from "../lib/thaiMonths";
+import StockCoverSection from "../components/StockCoverSection";
 
 const CHART_MUTED = "var(--text-muted2)";
 const CHART_GRID = "var(--border)";
@@ -303,6 +304,8 @@ export default function SalesTab({ onGoToItem }: { onGoToItem: (itemNoRaw: strin
           </div>
         </div>
       )}
+
+      <StockCoverSection onGoToItem={onGoToItem} />
 
       <div className="sum-sec">
         <div className="sum-sec-hd">
