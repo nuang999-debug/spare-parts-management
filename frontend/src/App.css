@@ -2022,3 +2022,15 @@ button.trend-count[type="button"].on {
   background: color-mix(in srgb, var(--accent2) 16%, transparent);
   border-color: var(--accent2);
 }
+
+.spike-badge.so-badge {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+}
+
+/* Data-date chip when the latest import is from an earlier month. */
+.data-fresh.old-month {
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 14%, transparent);
+}

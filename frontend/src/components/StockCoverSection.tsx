@@ -4,7 +4,6 @@ import * as XLSX from "xlsx";
 import { listItems, type ItemListRow } from "../api/items";
 import { tr } from "../lib/i18n";
 import { coverMonths, stockValue } from "../lib/stockCover";
-import { thaiMonthLabel } from "../lib/thaiMonths";
 
 // How many months the current N0 stock lasts at the 6-month average sales rate (AVG/M6),
 // for the parts that have a Sum MIN. Uses the same items list as the planning table, so every
@@ -60,7 +59,7 @@ function exportBucket(bucket: Bucket, rows: ItemListRow[]) {
       "Sum MIN": d.sumMin ?? "",
       "PO N0": d.poQty,
       "ราคาซื้อ": d.purchasePrice ?? "",
-      "มูลค่า Stock": Math.round(stockValue(d)),
+      "มูลค่า Stock": d.purchasePrice ? Math.round(stockValue(d)) : "ไม่มีราคา",
       "Lead time (วัน)": d.leadTimeDays ?? "",
       Vendor: d.vendor ?? "",
     };
@@ -70,123 +69,6 @@ function exportBucket(bucket: Bucket, rows: ItemListRow[]) {
   const d = new Date();
   const stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   XLSX.writeFile(book, `StockCover_${bucket.id}_${stamp}.xlsx`);
-}
-
-interface Overall {
-  stock: number;
-  sumMin: number;
-  sales6: number;
-  sales12: number;
-  leadDays: number;
-  /** Total NEXT-0..5 over the Sum MIN parts (projected stock at each month end). */
-  next: number[];
-  danger: number;
-  warn: number;
-}
-
-/** Overall stock vs sales and lead time, and when the projected stock drops below the Sum MIN total. */
-function OverallCover({ o }: { o: Overall }) {
-  const cover6 = o.sales6 > 0 ? o.stock / o.sales6 : null;
-  const cover12 = o.sales12 > 0 ? o.stock / o.sales12 : null;
-  const leadMonths = o.leadDays / 30;
-  const vsMin = o.sumMin > 0 ? ((o.stock - o.sumMin) / o.sumMin) * 100 : 0;
-  // First NEXT month whose projected stock is under the Sum MIN total / under zero.
-  const firstBelow = o.next.findIndex((v) => v < o.sumMin);
-  const firstOut = o.next.findIndex((v) => v < 0);
-  // Ordering now takes ~leadMonths to arrive, so an order is due leadMonths before the dip.
-  const orderBy = firstBelow === -1 ? null : Math.floor(firstBelow - leadMonths);
-
-  let verdict: { text: string; tone: string };
-  if (cover6 === null) verdict = { text: tr("ไม่มียอดขาย", "No sales"), tone: "var(--text-muted)" };
-  else if (cover6 < leadMonths) verdict = { text: tr("ไม่พอ: จะหมดก่อนของใหม่มาถึง", "Too low: runs out before new stock arrives"), tone: "var(--danger)" };
-  else if (cover6 < leadMonths + 1) verdict = { text: tr("พอดี: เหลือเผื่อไม่ถึง 1 เดือน", "Tight: under a month of margin"), tone: "var(--warning)" };
-  else if (cover6 <= 6) verdict = { text: tr("เหมาะสม: ไม่มากเกินไป", "Healthy: not too much"), tone: "var(--success)" };
-  else verdict = { text: tr("มากเกินไป", "Too much"), tone: "var(--danger)" };
-
-  const monthName = (n: number) => `NEXT-${n} (${thaiMonthLabel(n)})`;
-  const tone = (v: number) => (v < 0 ? "var(--danger)" : v < o.sumMin ? "var(--warning)" : "var(--success)");
-
-  return (
-    <div style={{ border: "1px solid var(--border)", borderRadius: 8, padding: "0.7rem 0.8rem", marginBottom: "0.9rem" }}>
-      <div style={{ fontSize: "0.8rem", fontWeight: 600, marginBottom: "0.5rem" }}>{tr("ความเพียงพอของสต็อกโดยรวม", "Overall stock adequacy")}</div>
-      <div className="sum-three" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))", marginBottom: "0.6rem" }}>
-        <div className="mini-kc">
-          <div className="sum-kl">{tr("Stock N0 รวม", "Total N0 stock")}</div>
-          <div className="sum-kv" style={{ fontSize: "1rem" }}>{fmt(o.stock)}</div>
-          <div className="mini-desc">
-            {tr(`สูงกว่า Sum MIN รวม (${fmt(o.sumMin)}) ${vsMin.toFixed(0)}%`, `${vsMin.toFixed(0)}% above the Sum MIN total (${fmt(o.sumMin)})`)}
-          </div>
-        </div>
-        <div className="mini-kc">
-          <div className="sum-kl">{tr("พอขายได้", "Stock lasts")}</div>
-          <div className="sum-kv" style={{ fontSize: "1rem", color: verdict.tone }}>
-            {cover6 === null ? "—" : `${fmt(cover6, 1)} ${tr("เดือน", "months")}`}
-          </div>
-          <div className="mini-desc">
-            {tr(
-              `ที่ยอดขายเฉลี่ย 6 เดือน ${fmt(o.sales6)} ชิ้น/เดือน${cover12 === null ? "" : ` · ถ้าใช้เฉลี่ย 12 เดือน ${fmt(cover12, 1)} เดือน`}`,
-              `at the 6-month average of ${fmt(o.sales6)} pcs/month${cover12 === null ? "" : ` · ${fmt(cover12, 1)} months at the 12-month average`}`
-            )}
-          </div>
-        </div>
-        <div className="mini-kc">
-          <div className="sum-kl">{tr("Lead time เฉลี่ย", "Average lead time")}</div>
-          <div className="sum-kv" style={{ fontSize: "1rem" }}>
-            {fmt(o.leadDays)} {tr("วัน", "days")}
-          </div>
-          <div className="mini-desc">{tr(`ประมาณ ${fmt(leadMonths, 1)} เดือน กว่าของที่สั่งจะมาถึง`, `about ${fmt(leadMonths, 1)} months for an order to arrive`)}</div>
-        </div>
-        <div className="mini-kc">
-          <div className="sum-kl">{tr("ประเมิน", "Verdict")}</div>
-          <div className="sum-kv" style={{ fontSize: "0.85rem", color: verdict.tone }}>{verdict.text}</div>
-          <div className="mini-desc">{tr("เทียบระยะที่สต็อกพอขายกับ Lead time", "Stock cover compared with lead time")}</div>
-        </div>
-      </div>
-
-      <div style={{ fontSize: "0.72rem", color: "var(--text-muted)", marginBottom: "0.3rem" }}>
-        {tr("คาดการณ์สต็อกรวมสิ้นเดือน ถ้าไม่สั่งเพิ่ม (รวม PO ที่สั่งไว้แล้ว)", "Projected total stock at month end with no new orders (open POs included)")}
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(7, minmax(0, 1fr))", gap: 6, marginBottom: "0.6rem" }}>
-        {[o.stock, ...o.next].map((v, i) => (
-          <div key={i} style={{ border: "1px solid var(--border)", borderRadius: 6, padding: "0.3rem 0.4rem", textAlign: "center" }}>
-            <div style={{ fontSize: "0.64rem", color: "var(--text-muted)" }}>{i === 0 ? tr("ตอนนี้", "Now") : `NEXT-${i - 1} ${thaiMonthLabel(i - 1)}`}</div>
-            <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.85rem", color: tone(v) }}>{fmt(v)}</div>
-          </div>
-        ))}
-      </div>
-
-      <div style={{ fontSize: "0.78rem", lineHeight: 1.6 }}>
-        {firstBelow === -1 ? (
-          <span style={{ color: "var(--success)" }}>
-            {tr("✅ สต็อกรวมยังสูงกว่า Sum MIN ตลอด 6 เดือนข้างหน้า", "✅ Total stock stays above the Sum MIN total for the next 6 months")}
-          </span>
-        ) : (
-          <>
-            <span style={{ color: "var(--warning)" }}>
-              ⚠️ {tr(`สต็อกรวมจะต่ำกว่า Sum MIN ใน ${monthName(firstBelow)}`, `Total stock drops below the Sum MIN total in ${monthName(firstBelow)}`)}
-            </span>
-            {firstOut !== -1 && (
-              <span style={{ color: "var(--danger)" }}>
-                {tr(` และติดลบ (ของไม่พอขาย) ใน ${monthName(firstOut)}`, ` and goes negative (short of demand) in ${monthName(firstOut)}`)}
-              </span>
-            )}
-            <span>{tr(" ถ้าไม่สั่งเพิ่ม · ", " without new orders · ")}</span>
-            <strong>
-              {orderBy !== null && orderBy <= 0
-                ? tr(`ควรเปิด PR ภายในเดือนนี้ เพราะของต้องใช้เวลาประมาณ ${fmt(leadMonths, 1)} เดือนกว่าจะมาถึง`, `raise PRs this month: orders take about ${fmt(leadMonths, 1)} months to arrive`)
-                : tr(`ควรเปิด PR ภายใน ${thaiMonthLabel(orderBy ?? 0)}`, `raise PRs by ${thaiMonthLabel(orderBy ?? 0)}`)}
-            </strong>
-          </>
-        )}
-        <div className="mini-desc">
-          {tr(
-            `ตัวเลขรวมเป็นภาพรวม พาร์ทที่ของเกินจะไปกลบพาร์ทที่ของขาด รายพาร์ทตอนนี้: วิกฤต (Next-0 < Sum MIN) ${o.danger} · ระวัง (Next-1 < Sum MIN) ${o.warn} ดูได้ที่ปุ่ม "เฉพาะต้องสั่ง" ในตารางวางแผน`,
-            `Totals hide detail: one part's surplus offsets another's shortage. Per part right now: critical (Next-0 < Sum MIN) ${o.danger} · warning (Next-1 < Sum MIN) ${o.warn}, see "Must-order only" in the planning table`
-          )}
-        </div>
-      </div>
-    </div>
-  );
 }
 
 export default function StockCoverSection({ onGoToItem }: { onGoToItem: (itemNoRaw: string) => void }) {
@@ -212,21 +94,8 @@ export default function StockCoverSection({ onGoToItem }: { onGoToItem: (itemNoR
       };
     });
     const belowMin = planned.filter((d) => d.stockQty < (d.sumMin ?? 0)).length;
-
-    // Whole-group picture, summed the same way as the "Stock vs NEXT" chart above.
-    const stock = planned.reduce((a, d) => a + d.stockQty, 0);
-    const sumMin = planned.reduce((a, d) => a + (d.sumMin ?? 0), 0);
-    const sales6 = planned.reduce((a, d) => a + (d.avgMonth6 ?? 0), 0);
-    const sales12 = planned.reduce((a, d) => a + (d.avgMonth ?? 0), 0);
-    const leads = planned.map((d) => d.leadTimeDays ?? 0).filter((v) => v > 0);
-    const leadDays = leads.length ? leads.reduce((a, v) => a + v, 0) / leads.length : 0;
-    const next = [0, 1, 2, 3, 4, 5].map((n) =>
-      planned.reduce((a, d) => a + ((d[`next${n}` as "next0"] as number | null) ?? 0), 0)
-    );
-    const danger = planned.filter((d) => d.calcStatus === "DANGER").length;
-    const warn = planned.filter((d) => d.calcStatus === "WARN").length;
-    const overall = { stock, sumMin, sales6, sales12, leadDays, next, danger, warn };
-    return { planned, totalValue, groups, belowMin, overall };
+    const noPrice = planned.filter((d) => d.stockQty > 0 && !d.purchasePrice).length;
+    return { planned, totalValue, groups, belowMin, noPrice };
   }, [items]);
 
   if (isLoading) return null;
@@ -241,13 +110,20 @@ export default function StockCoverSection({ onGoToItem }: { onGoToItem: (itemNoR
         <span>{tr("📦 สต็อกพอขายได้กี่เดือน (พาร์ทที่มี Sum MIN)", "📦 Months of stock cover (parts with a Sum MIN)")}</span>
       </div>
       <div className="sum-sec-bd">
-        <OverallCover o={view.overall} />
         <div className="mini-desc" style={{ fontSize: "0.72rem", marginBottom: "0.5rem" }}>
           {tr(
             `คำนวณจาก Stock N0 ÷ AVG/M6 (ยอดขายเฉลี่ย 6 เดือน) ของ ${fmt(view.planned.length)} พาร์ท · ของเกิน (เกิน 6 เดือน) ${fmt(excessParts)} พาร์ท มูลค่า ฿${(excessValue / 1e6).toFixed(2)}M (${view.totalValue > 0 ? ((excessValue / view.totalValue) * 100).toFixed(0) : 0}% ของมูลค่าสต็อก) · ต่ำกว่า Sum MIN ${fmt(view.belowMin)} พาร์ท`,
             `Stock N0 ÷ AVG/M6 (6-month average sales) for ${fmt(view.planned.length)} parts · excess (over 6 months) ${fmt(excessParts)} parts worth ฿${(excessValue / 1e6).toFixed(2)}M (${view.totalValue > 0 ? ((excessValue / view.totalValue) * 100).toFixed(0) : 0}% of stock value) · below Sum MIN ${fmt(view.belowMin)} parts`
           )}
         </div>
+        {view.noPrice > 0 && (
+          <div className="mini-desc" style={{ color: "var(--warning)", marginBottom: "0.5rem" }}>
+            {tr(
+              `มูลค่ายังไม่รวม ${fmt(view.noPrice)} พาร์ทที่มีสต็อกแต่ไม่มีราคาซื้อในไฟล์ import มูลค่าจริงจึงสูงกว่านี้ และ % มูลค่าเป็นค่าโดยประมาณ`,
+              `Values leave out ${fmt(view.noPrice)} stocked parts with no purchase price in the import file, so real values are higher and the % of value is only indicative`
+            )}
+          </div>
+        )}
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.76rem" }}>
             <thead>
@@ -334,7 +210,7 @@ export default function StockCoverSection({ onGoToItem }: { onGoToItem: (itemNoR
                     <td style={tdNum}>{fmt(d.avgMonth6 ?? 0, 1)}</td>
                     <td style={{ ...tdNum, color: selected.bucket.tone }}>{m === null ? "—" : fmt(m, 1)}</td>
                     <td style={tdNum}>{fmt(d.sumMin ?? 0)}</td>
-                    <td style={tdNum}>฿{fmt(stockValue(d))}</td>
+                    <td style={tdNum}>{d.purchasePrice ? `฿${fmt(stockValue(d))}` : tr("ไม่มีราคา", "No price")}</td>
                   </tr>
                 );
               })}

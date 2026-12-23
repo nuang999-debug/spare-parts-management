@@ -15,7 +15,7 @@ import {
   type SortingState,
 } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { clearAllPr, listItems, type ItemListRow } from "../api/items";
+import { clearAllPr, latestImport, listItems, type ItemListRow } from "../api/items";
 import { StatusBadge, TrendIndicator } from "../components/StatusBadge";
 import ItemDetailPanel from "../components/ItemDetailPanel";
 import ErrorBoundary from "../components/ErrorBoundary";
@@ -24,7 +24,7 @@ import KpiBar, { type KpiFilter } from "../components/KpiBar";
 import { AlertOctagon, Download, Eye, EyeOff, Filter, MoreHorizontal, RefreshCw, Trash2, X } from "lucide-react";
 import { thaiMonthLabel } from "../lib/thaiMonths";
 import { nextCellTone } from "../lib/analysis";
-import { findSalesSpike } from "../lib/salesSpike";
+import { findSalesSpike, type SalesSpike } from "../lib/salesSpike";
 import { provisionLongLabel, provisionMonths, provisionShortLabel, provisionTone } from "../lib/provision";
 import { exportCSV } from "../lib/exportCsv";
 import { dateLocale, tr, useLang } from "../lib/i18n";
@@ -170,6 +170,25 @@ const nextColumn = (n: 0 | 1 | 2 | 3 | 4 | 5) =>
     },
   });
 
+function spikeBadgeTitle(spike: SalesSpike): string {
+  const month = thaiMonthLabel(spike.monthIndex - 12);
+  const qty = spike.qty.toLocaleString("en-US");
+  const usual = spike.usual.toLocaleString("en-US", { maximumFractionDigits: 1 });
+  return tr(
+    `${month} ขาย ${qty} ชิ้น แต่เดือนอื่นเฉลี่ย ${usual} ชิ้น ทำให้ AVG/M6 และ NEXT คิดยอดขายสูงเกินจริง ตรวจสอบก่อนสั่งซื้อ`,
+    `Sold ${qty} in ${month} but ${usual} a month otherwise, so AVG/M6 and NEXT overstate demand. Check before ordering`
+  );
+}
+
+/** NEXT does not subtract sale orders, so a part can read OK while its open orders exceed stock. */
+function soBadgeTitle(item: ItemListRow): string {
+  const [so, stock, po] = [item.backorderQty, item.stockQty, item.poQty].map((v) => v.toLocaleString("en-US"));
+  return tr(
+    `Sale Order ค้าง ${so} ชิ้น มากกว่า Stock N0 ที่มี ${stock} ชิ้น (PO รอรับ ${po} ชิ้น) สถานะและ NEXT ไม่ได้หัก SO`,
+    `${so} pcs on open sale orders but only ${stock} in N0 stock (${po} on PO). Status and NEXT do not subtract sale orders`
+  );
+}
+
 const columns = [
   columnHelper.accessor("itemNoRaw", {
     header: () => tr("รหัส", "Code"),
@@ -211,23 +230,23 @@ const columns = [
       label: () => tr("ชื่ออะไหล่", "Part name"),
     },
     cell: (info) => {
-      const spike = findSalesSpike(info.row.original.usageHistory);
-      if (!spike) return info.getValue();
-      const month = thaiMonthLabel(spike.monthIndex - 12);
-      const qty = spike.qty.toLocaleString("en-US");
-      const usual = spike.usual.toLocaleString("en-US", { maximumFractionDigits: 1 });
+      const item = info.row.original;
+      const spike = findSalesSpike(item.usageHistory);
+      const shortForOrders = item.backorderQty > item.stockQty;
+      if (!spike && !shortForOrders) return info.getValue();
       return (
         <span className="spike-cell">
           <span className="spike-name" title={info.getValue() ?? undefined}>{info.getValue()}</span>
-          <span
-            className="spike-badge"
-            title={tr(
-              `${month} ขาย ${qty} ชิ้น แต่เดือนอื่นเฉลี่ย ${usual} ชิ้น ทำให้ AVG/M6 และ NEXT คิดยอดขายสูงเกินจริง ตรวจสอบก่อนสั่งซื้อ`,
-              `Sold ${qty} in ${month} but ${usual} a month otherwise, so AVG/M6 and NEXT overstate demand. Check before ordering`
-            )}
-          >
-            {tr("ยอดผิดปกติ", "Spike")}
-          </span>
+          {shortForOrders && (
+            <span className="spike-badge so-badge" title={soBadgeTitle(item)}>
+              {tr("SO เกิน", "SO short")}
+            </span>
+          )}
+          {spike && (
+            <span className="spike-badge" title={spikeBadgeTitle(spike)}>
+              {tr("ยอดผิดปกติ", "Spike")}
+            </span>
+          )}
         </span>
       );
     },
@@ -498,9 +517,12 @@ export default function ItemsTable({
     });
   }
   const lastImport = useMemo(() => {
-    const t = (items ?? []).reduce((m, d) => (d.lastImportedAt && d.lastImportedAt > m ? d.lastImportedAt : m), "");
+    const t = latestImport(items ?? []);
     return t ? new Date(t) : null;
   }, [items]);
+  const today = new Date();
+  const isOldMonth =
+    lastImport != null && (lastImport.getMonth() !== today.getMonth() || lastImport.getFullYear() !== today.getFullYear());
 
   function rowClassName(item: ItemListRow): string {
     return item.id === selectedItemId ? "row-selected" : "";
@@ -841,9 +863,20 @@ export default function ItemsTable({
                 )}
         </span>
         {lastImport && (
-          <span className="data-fresh" title={tr("วันที่นำเข้าไฟล์ Items ล่าสุด", "Date of the latest Items import")}>
+          <span
+            className={`data-fresh ${isOldMonth ? "old-month" : ""}`}
+            title={
+              isOldMonth
+                ? tr(
+                    "ข้อมูลเป็นของเดือนก่อน NEXT-0 จึงหมายถึงเดือนที่ import ไม่ใช่เดือนนี้ ควร import ไฟล์ใหม่",
+                    "This data is from an earlier month, so NEXT-0 means the import month, not this one. Import a new file"
+                  )
+                : tr("วันที่นำเข้าไฟล์ Items ล่าสุด", "Date of the latest Items import")
+            }
+          >
             <RefreshCw size={12} strokeWidth={2} aria-hidden /> {tr("ข้อมูล", "Data")}{" "}
             {lastImport.toLocaleDateString(dateLocale(), { day: "numeric", month: "short", year: "2-digit" })}
+            {isOldMonth && tr(" · ควร import ใหม่", " · import again")}
           </span>
         )}
         {(columnFilters.length > 0 || alertOnly) && (

@@ -1,3 +1,4 @@
+import { setDataMonth } from "../lib/thaiMonths";
 import { request } from "./client";
 
 export type CalcStatus = "OK" | "WARN" | "DANGER";
@@ -104,8 +105,15 @@ export interface ItemHistoryEntry {
   entityLabel?: string;
 }
 
-export function listItems(): Promise<ItemListRow[]> {
-  return request<ItemListRow[]>("/items");
+/** Date of the latest Items import (every item in it is stamped with the same time), "" if none. */
+export function latestImport(items: ItemListRow[]): string {
+  return items.reduce((m, d) => (d.lastImportedAt && d.lastImportedAt > m ? d.lastImportedAt : m), "");
+}
+
+export async function listItems(): Promise<ItemListRow[]> {
+  const items = await request<ItemListRow[]>("/items");
+  setDataMonth(latestImport(items));
+  return items;
 }
 
 export function getItem(id: number): Promise<ItemDetail> {

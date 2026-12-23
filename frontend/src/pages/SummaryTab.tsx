@@ -94,6 +94,7 @@ export default function SummaryTab({ onGoToItem }: { onGoToItem: (itemNoRaw: str
     totalItems,
     totalStock,
     totalValue,
+    noPriceCnt,
     dangerCnt,
     warnCnt,
     prItems,
@@ -152,7 +153,13 @@ export default function SummaryTab({ onGoToItem }: { onGoToItem: (itemNoRaw: str
           <div className="sum-kv" style={{ color: "var(--warning)" }}>
             ฿{(totalValue / 1e6).toFixed(2)}M
           </div>
-          <div className="sum-ks">Stock×Pur.Price</div>
+          {noPriceCnt > 0 ? (
+            <div className="sum-ks" style={{ color: "var(--warning)" }} title={tr("พาร์ทเหล่านี้ไม่มีราคาซื้อในไฟล์ import จึงนับมูลค่าเป็น 0 มูลค่าจริงสูงกว่านี้", "These parts have no purchase price in the import file and count as 0; the real value is higher")}>
+              {tr(`ยังไม่รวม ${fmt(noPriceCnt)} พาร์ทที่ไม่มีราคา`, `Excludes ${fmt(noPriceCnt)} parts with no price`)}
+            </div>
+          ) : (
+            <div className="sum-ks">Stock×Pur.Price</div>
+          )}
           <span className="kart-slot"><ArtMoneyBag /></span>
         </div>
         <div className="sum-kc">

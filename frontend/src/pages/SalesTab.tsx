@@ -11,7 +11,7 @@ import {
   type SalesScope,
 } from "../api/sales";
 import { getLang, tr, useLang } from "../lib/i18n";
-import { thaiMonthLabel, thaiMonthLabelTh } from "../lib/thaiMonths";
+import { dataMonthDate, thaiMonthLabel, thaiMonthLabelTh } from "../lib/thaiMonths";
 
 const CHART_MUTED = "var(--text-muted2)";
 const CHART_GRID = "var(--border)";
@@ -34,9 +34,7 @@ function pct(n: number): string {
 
 /** Two-digit year of monthIndex (0 = M-12 .. 12 = M-0), Buddhist era in Thai. */
 function shortYear(monthIndex: number): string {
-  const d = new Date();
-  d.setDate(1);
-  d.setMonth(d.getMonth() + monthIndex - 12);
+  const d = dataMonthDate(monthIndex - 12);
   const y = getLang() === "en" ? d.getFullYear() : d.getFullYear() + 543;
   return String(y % 100).padStart(2, "0");
 }

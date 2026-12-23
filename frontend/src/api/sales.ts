@@ -1,3 +1,4 @@
+import { setDataMonth } from "../lib/thaiMonths";
 import { request } from "./client";
 
 export interface SalesSplit {
@@ -33,6 +34,8 @@ export interface NotInMinItem {
 }
 
 export interface SalesSummary {
+  /** Date of the latest Items import; null before the first one. */
+  lastImportedAt: string | null;
   months: SalesMonth[];
   notInMin: {
     skus: number;
@@ -65,8 +68,10 @@ export const salesKeys = {
   monthTop: (monthIndex: number, scope: SalesScope) => ["items", "sales-month-top", monthIndex, scope] as const,
 };
 
-export function getSalesSummary(): Promise<SalesSummary> {
-  return request<SalesSummary>("/sales/summary");
+export async function getSalesSummary(): Promise<SalesSummary> {
+  const summary = await request<SalesSummary>("/sales/summary");
+  if (summary.lastImportedAt) setDataMonth(summary.lastImportedAt);
+  return summary;
 }
 
 export function getMonthTop(monthIndex: number, scope: SalesScope): Promise<MonthTopItem[]> {

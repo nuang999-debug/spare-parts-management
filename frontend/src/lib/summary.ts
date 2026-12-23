@@ -29,6 +29,8 @@ export interface SummaryData {
   totalItems: number;
   totalStock: number;
   totalValue: number;
+  /** Stocked parts with no purchase price: they count as zero in totalValue. */
+  noPriceCnt: number;
   dangerCnt: number;
   warnCnt: number;
   prItems: number;
@@ -37,7 +39,6 @@ export interface SummaryData {
   decreased: ChangeRow[];
   newItems: ChangeRow[];
   totalNext: [number, number, number, number, number, number];
-  sumMinTotal: number;
   contItems: ItemListRow[];
   discItems: ItemListRow[];
 }
@@ -69,6 +70,7 @@ export function buildSummaryData(items: ItemListRow[]): SummaryData {
   const base = items.filter((d) => (d.sumMin ?? 0) > 0);
 
   const totalStock = base.reduce((s, d) => s + d.stockQty, 0);
+  const noPriceCnt = base.filter((d) => d.stockQty > 0 && !d.purchasePrice).length;
   const totalValue = base.reduce((s, d) => s + d.stockQty * (d.purchasePrice ?? 0), 0);
   const dangerCnt = base.filter((d) => d.calcStatus === "DANGER").length;
   const warnCnt = base.filter((d) => d.calcStatus === "WARN").length;
@@ -98,7 +100,6 @@ export function buildSummaryData(items: ItemListRow[]): SummaryData {
     base.reduce((s, d) => s + (d.next4 ?? 0), 0),
     base.reduce((s, d) => s + (d.next5 ?? 0), 0),
   ];
-  const sumMinTotal = base.reduce((s, d) => s + (d.sumMin ?? 0), 0);
 
   // ItemListRow.usageHistory is already pre-filtered to the last 6 months (monthIndex >= 7) by the API.
   const nonZeroMonths6 = (d: ItemListRow) => d.usageHistory.filter((h) => h.qty > 0).length;
@@ -110,6 +111,7 @@ export function buildSummaryData(items: ItemListRow[]): SummaryData {
     totalItems: base.length,
     totalStock,
     totalValue,
+    noPriceCnt,
     dangerCnt,
     warnCnt,
     prItems,
@@ -118,7 +120,6 @@ export function buildSummaryData(items: ItemListRow[]): SummaryData {
     decreased,
     newItems,
     totalNext,
-    sumMinTotal,
     contItems,
     discItems,
   };
@@ -232,24 +233,4 @@ export function buildProvisionSummary(items: ItemListRow[]): ProvisionSummary {
     value: tiers.reduce((s, t) => s + t.value, 0),
     pricedItems: tiers.reduce((s, t) => s + t.pricedItems, 0),
   };
-}
-
-export interface MonthsToNormal {
-  found: boolean;
-  monthIdx?: number;
-  label?: string;
-  value?: number;
-}
-
-/** First point (0=current, 1=Next-0, 2-6=Next-1..5) where the projected total stock reaches Sum MIN total. */
-export function calcMonthsToNormal(currentStock: number, totalNext: number[], sumMinTotal: number): MonthsToNormal | null {
-  if (sumMinTotal <= 0) return null;
-  const totals = [currentStock, ...totalNext];
-  const labels = [tr("ปัจจุบัน", "Now"), "Next-0", "Next-1", "Next-2", "Next-3", "Next-4", "Next-5"];
-  for (let i = 0; i < totals.length; i++) {
-    if (totals[i] >= sumMinTotal) {
-      return { monthIdx: i, label: labels[i], found: true, value: totals[i] };
-    }
-  }
-  return { found: false };
 }

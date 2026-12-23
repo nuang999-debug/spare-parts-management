@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { listItems } from "../api/items";
 import StockCoverSection from "../components/StockCoverSection";
-import StockVsNextSection from "../components/StockVsNextSection";
+import StockOutlookSection from "../components/StockOutlookSection";
 import { tr, useLang } from "../lib/i18n";
 
 /** What is overstocked and what is running short. */
@@ -14,7 +14,7 @@ export default function StockTab({ onGoToItem }: { onGoToItem: (itemNoRaw: strin
 
   return (
     <div className="sum-page">
-      <StockVsNextSection items={items} />
+      <StockOutlookSection items={items} />
       <StockCoverSection onGoToItem={onGoToItem} />
     </div>
   );

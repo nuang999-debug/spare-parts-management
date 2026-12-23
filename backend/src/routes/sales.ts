@@ -119,9 +119,14 @@ salesRouter.get("/summary", async (_req, res, next) => {
              COALESCE(SUM(y), 0) AS "totalQty"
       FROM s`;
 
-    const [topAll, topRegular] = await Promise.all([notInMinItems(false, 10), notInMinItems(true, 10)]);
+    const [topAll, topRegular, latest] = await Promise.all([
+      notInMinItems(false, 10),
+      notInMinItems(true, 10),
+      prisma.item.aggregate({ _max: { lastImportedAt: true } }),
+    ]);
 
     res.json({
+      lastImportedAt: latest._max.lastImportedAt,
       months,
       notInMin: {
         skus: num(stats?.skus),
