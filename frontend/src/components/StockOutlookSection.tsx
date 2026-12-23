@@ -40,6 +40,8 @@ function buildOutlook(items: ItemListRow[]) {
     danger: planned.filter((d) => d.calcStatus === "DANGER").length,
     warn: planned.filter((d) => d.calcStatus === "WARN").length,
     spikeParts,
+    // What NEXT-n must have added before subtracting sales: the open PO due in that month.
+    po: raw.map((v, n) => Math.max(0, Math.round(v - (n === 0 ? stock : raw[n - 1]) + sales))),
     raw: { sales, next: raw },
     // NEXT-n subtracts AVG/M6 n+1 times, so give the spike's share back the same number of times.
     usual: { sales: sales - spikeExtra, next: raw.map((v, n) => v + spikeExtra * (n + 1)) },
@@ -55,6 +57,31 @@ function ValueLabel(props: { x?: string | number; y?: string | number; width?: s
     <text x={Number(props.x ?? 0) + Number(props.width ?? 0) / 2} y={ty} textAnchor="middle" fontSize={11} fontWeight={600} fill="var(--text)">
       {fmt(v)}
     </text>
+  );
+}
+
+/** Month name with the PO arriving and the sales leaving that month, i.e. why the bar moved. */
+function MonthTick(props: { x?: string | number; y?: string | number; index?: number; labels: string[]; po: number[]; sales: number }) {
+  const x = Number(props.x ?? 0);
+  const y = Number(props.y ?? 0);
+  const i = props.index ?? 0;
+  const po = props.po[i - 1] ?? 0;
+  return (
+    <g fontSize={11} textAnchor="middle">
+      <text x={x} y={y + 12} fill="var(--text)" fontWeight={600}>
+        {props.labels[i]}
+      </text>
+      {i > 0 && (
+        <>
+          <text x={x} y={y + 28} fill={po > 0 ? "var(--success)" : "var(--warning)"}>
+            {po > 0 ? tr(`PO เข้า +${fmt(po)}`, `PO in +${fmt(po)}`) : tr("ไม่มี PO เข้า", "No PO due")}
+          </text>
+          <text x={x} y={y + 43} fill="var(--text-muted2)">
+            {tr(`ขาย −${fmt(props.sales)}`, `Sales −${fmt(props.sales)}`)}
+          </text>
+        </>
+      )}
+    </g>
   );
 }
 
@@ -128,10 +155,17 @@ export default function StockOutlookSection({ items }: { items: ItemListRow[] })
           {hasSpikes && tr(" · แท่งสี = ไม่นับยอดผิดปกติ · แท่งเทา = นับทั้งหมด", " · colored = without spikes · gray = as calculated")}
         </div>
         <div className="sales-chart">
-          <ResponsiveContainer width="100%" height={230}>
+          <ResponsiveContainer width="100%" height={265}>
             <BarChart data={chart} margin={{ top: 18, right: 8, bottom: 4 }} barGap={2}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
-              <XAxis dataKey="label" tick={AXIS_TICK} interval={0} />
+              <XAxis
+                dataKey="label"
+                interval={0}
+                height={52}
+                tick={(p: { x?: string | number; y?: string | number; index?: number }) => (
+                  <MonthTick x={p.x} y={p.y} index={p.index} labels={chart.map((d) => d.label)} po={o.po} sales={o.usual.sales} />
+                )}
+              />
               <YAxis tick={AXIS_TICK} tickFormatter={(v: number) => fmt(v)} />
               <Tooltip
                 contentStyle={TOOLTIP_STYLE}
@@ -160,6 +194,11 @@ export default function StockOutlookSection({ items }: { items: ItemListRow[] })
               )}
             </BarChart>
           </ResponsiveContainer>
+        </div>
+
+        <div className="mini-desc">
+          {tr("สต็อกสิ้นเดือน = สต็อกเดือนก่อน + PO เข้า − ขายเฉลี่ย", "Month-end stock = previous month + PO in − average sales")}
+          {hasSpikes && tr(` · แท่งเทาใช้ PO ชุดเดียวกันแต่หักขาย ${fmt(o.raw.sales)}`, ` · gray bars use the same PO but subtract ${fmt(o.raw.sales)} in sales`)}
         </div>
 
         <div style={{ fontSize: "0.78rem", lineHeight: 1.6, marginTop: "0.5rem" }}>
