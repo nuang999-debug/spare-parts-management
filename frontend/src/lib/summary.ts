@@ -36,9 +36,6 @@ export interface SummaryData {
   increased: ChangeRow[];
   decreased: ChangeRow[];
   newItems: ChangeRow[];
-  upTrend: number;
-  downTrend: number;
-  flatTrend: number;
   totalNext: [number, number, number, number, number, number];
   sumMinTotal: number;
   contItems: ItemListRow[];
@@ -93,10 +90,6 @@ export function buildSummaryData(items: ItemListRow[]): SummaryData {
     .sort((a, b) => a.diff - b.diff);
   const newItems = items.filter((d) => (d.oldMin ?? 0) === 0 && (d.sumMin ?? 0) > 0).map(toChangeRow);
 
-  const upTrend = base.filter((d) => d.calcTrend === "UP").length;
-  const downTrend = base.filter((d) => d.calcTrend === "DOWN").length;
-  const flatTrend = base.length - upTrend - downTrend;
-
   const totalNext: [number, number, number, number, number, number] = [
     base.reduce((s, d) => s + (d.next0 ?? 0), 0),
     base.reduce((s, d) => s + (d.next1 ?? 0), 0),
@@ -124,9 +117,6 @@ export function buildSummaryData(items: ItemListRow[]): SummaryData {
     increased,
     decreased,
     newItems,
-    upTrend,
-    downTrend,
-    flatTrend,
     totalNext,
     sumMinTotal,
     contItems,

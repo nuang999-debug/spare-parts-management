@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import * as XLSX from "xlsx";
 import { listItems, type ItemListRow } from "../api/items";
 import { tr } from "../lib/i18n";
+import { coverMonths, stockValue } from "../lib/stockCover";
 import { thaiMonthLabel } from "../lib/thaiMonths";
 
 // How many months the current N0 stock lasts at the 6-month average sales rate (AVG/M6),
@@ -36,13 +37,6 @@ function fmt(n: number, digits = 0): string {
   return n.toLocaleString("en-US", { maximumFractionDigits: digits });
 }
 
-function coverMonths(d: ItemListRow): number | null {
-  const avg = d.avgMonth6 ?? 0;
-  return avg > 0 ? d.stockQty / avg : null;
-}
-
-const value = (d: ItemListRow) => d.stockQty * (d.purchasePrice ?? 0);
-
 const th: CSSProperties = { padding: "0.3rem 0.5rem", fontWeight: 500, whiteSpace: "nowrap" };
 const td: CSSProperties = { padding: "0.3rem 0.5rem", borderTop: "1px solid var(--border)", whiteSpace: "nowrap" };
 const tdNum: CSSProperties = { ...td, textAlign: "right", fontFamily: "var(--font-mono)" };
@@ -66,7 +60,7 @@ function exportBucket(bucket: Bucket, rows: ItemListRow[]) {
       "Sum MIN": d.sumMin ?? "",
       "PO N0": d.poQty,
       "ราคาซื้อ": d.purchasePrice ?? "",
-      "มูลค่า Stock": Math.round(value(d)),
+      "มูลค่า Stock": Math.round(stockValue(d)),
       "Lead time (วัน)": d.leadTimeDays ?? "",
       Vendor: d.vendor ?? "",
     };
@@ -201,20 +195,20 @@ export default function StockCoverSection({ onGoToItem }: { onGoToItem: (itemNoR
 
   const view = useMemo(() => {
     const planned = (items ?? []).filter((d) => (d.sumMin ?? 0) > 0);
-    const totalValue = planned.reduce((a, d) => a + value(d), 0);
+    const totalValue = planned.reduce((a, d) => a + stockValue(d), 0);
     const groups = BUCKETS.map((b) => {
       const rows = planned
         .filter((d) => b.test(coverMonths(d)))
         .sort((x, y) =>
           b.byValue
-            ? value(y) - value(x) || y.stockQty - x.stockQty
+            ? stockValue(y) - stockValue(x) || y.stockQty - x.stockQty
             : (coverMonths(x) ?? 0) - (coverMonths(y) ?? 0) || (y.avgMonth6 ?? 0) - (x.avgMonth6 ?? 0)
         );
       return {
         bucket: b,
         rows,
         pcs: rows.reduce((a, d) => a + d.stockQty, 0),
-        value: rows.reduce((a, d) => a + value(d), 0),
+        value: rows.reduce((a, d) => a + stockValue(d), 0),
       };
     });
     const belowMin = planned.filter((d) => d.stockQty < (d.sumMin ?? 0)).length;
@@ -340,7 +334,7 @@ export default function StockCoverSection({ onGoToItem }: { onGoToItem: (itemNoR
                     <td style={tdNum}>{fmt(d.avgMonth6 ?? 0, 1)}</td>
                     <td style={{ ...tdNum, color: selected.bucket.tone }}>{m === null ? "—" : fmt(m, 1)}</td>
                     <td style={tdNum}>{fmt(d.sumMin ?? 0)}</td>
-                    <td style={tdNum}>฿{fmt(value(d))}</td>
+                    <td style={tdNum}>฿{fmt(stockValue(d))}</td>
                   </tr>
                 );
               })}

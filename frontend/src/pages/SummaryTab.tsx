@@ -1,13 +1,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import {
-  Cell,
-  Pie,
-  PieChart,
-  ResponsiveContainer,
-  Tooltip,
-} from "recharts";
 import { listItems, type ItemListRow } from "../api/items";
+import TrendStockSection from "../components/TrendStockSection";
 import { ArtDanger, ArtForklift, ArtMoneyBag, ArtPr, ArtProvision, ArtStock } from "../components/KpiArt";
 import {
   buildCategoryMinBreakdown,
@@ -24,20 +18,6 @@ const GREEN = "var(--success)";
 const RED = "var(--danger)";
 const BLUE = "var(--accent2)";
 const GRAY = "var(--flat)";
-const TOOLTIP_STYLE = {
-  background: "var(--card)",
-  border: "1px solid var(--border)",
-  borderRadius: 6,
-  fontSize: 12,
-  color: "var(--text)",
-};
-// Recharts sets each tooltip row's own inline color (defaulting to black, meant to match a
-// multi-series legend) regardless of `contentStyle`'s color above — on a dark tooltip
-// background that left every number invisible. `itemStyle`/`labelStyle` are the props that
-// actually reach those inner elements.
-const TOOLTIP_ITEM_STYLE = { color: TOOLTIP_STYLE.color };
-const TOOLTIP_LABEL_STYLE = { color: TOOLTIP_STYLE.color };
-
 function fmt(n: number, digits = 0): string {
   return n.toLocaleString("en-US", { maximumFractionDigits: digits });
 }
@@ -121,9 +101,6 @@ export default function SummaryTab({ onGoToItem }: { onGoToItem: (itemNoRaw: str
     increased,
     decreased,
     newItems,
-    upTrend,
-    downTrend,
-    flatTrend,
     totalNext,
     contItems,
     discItems,
@@ -147,14 +124,6 @@ export default function SummaryTab({ onGoToItem }: { onGoToItem: (itemNoRaw: str
   // which rows are actually included (a mismatch here was the exact bug already found twice:
   // once between the screen and the export, once between the screen and its own overflow count).
   const increasedWithNew = increased.concat(newItems);
-
-  const trendTotal = upTrend + downTrend + flatTrend;
-  const donutData = [
-    { name: tr("ขาขึ้น", "Rising"), value: upTrend, color: GREEN },
-    { name: tr("ทรงตัว", "Flat"), value: flatTrend, color: GRAY },
-    { name: tr("ขาลง", "Falling"), value: downTrend, color: RED },
-  ];
-
 
   const totalInvNext = totalNext[0];
   const invPct = totalStock > 0 ? ((totalInvNext - totalStock) / totalStock) * 100 : 0;
@@ -369,69 +338,14 @@ export default function SummaryTab({ onGoToItem }: { onGoToItem: (itemNoRaw: str
         </div>
       )}
 
-      <div className="sum-sec">
-        <div className="sum-sec-hd">{tr("📦 สัดส่วนแนวโน้มการใช้ (6 เดือน)", "📦 Usage trend mix (6 months)")}</div>
-        <div className="sum-sec-bd">
-          {trendTotal === 0 ? (
-            <p>{tr("ไม่มีข้อมูล", "No data")}</p>
-          ) : (
-            <div className="donut-row">
-              <ResponsiveContainer width="55%" height={200}>
-                <PieChart>
-                  <Pie data={donutData} dataKey="value" innerRadius={50} outerRadius={80} paddingAngle={2}>
-                    {donutData.map((d, i) => (
-                      <Cell key={i} fill={d.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
-                </PieChart>
-              </ResponsiveContainer>
-              <div className="donut-legend">
-                <div className="donut-total">
-                  {fmt(trendTotal)}
-                  <span>{tr("รายการ", "items")}</span>
-                </div>
-                {donutData.map((d) => (
-                  <div className="donut-legend-item" key={d.name}>
-                    <span className="donut-dot" style={{ background: d.color }} />
-                    {d.name} {fmt(d.value)} ({trendTotal ? ((d.value / trendTotal) * 100).toFixed(1) : "0.0"}%)
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
+      <TrendStockSection items={items ?? []} onGoToItem={onGoToItem} />
 
       <div className="sum-three">
         <div className="sum-sec">
           <div className="sum-sec-hd">
-            {tr("แนวโน้ม Inventory (6 เดือนย้อนหลัง + Next-0..5)", "Inventory trend (last 6 months + Next-0..5)")}
+            {tr("แนวโน้ม Inventory (Next-0)", "Inventory trend (Next-0)")}
           </div>
           <div className="sum-sec-bd">
-            <div style={{ fontSize: "0.65rem", color: "var(--text-muted)", marginBottom: "0.3rem" }}>
-              {tr("แนวโน้ม 6 เดือน", "6-month trend")}
-            </div>
-            <div className="sum-three" style={{ marginBottom: "0.75rem" }}>
-              <div className="mini-kc">
-                <div className="sum-kl">↑ {tr("ขาขึ้น", "Rising")}</div>
-                <div className="sum-kv" style={{ color: GREEN, fontSize: "1rem" }}>
-                  {fmt(upTrend)}
-                </div>
-              </div>
-              <div className="mini-kc">
-                <div className="sum-kl">→ {tr("ทรงตัว", "Flat")}</div>
-                <div className="sum-kv" style={{ color: GRAY, fontSize: "1rem" }}>
-                  {fmt(flatTrend)}
-                </div>
-              </div>
-              <div className="mini-kc">
-                <div className="sum-kl">↓ {tr("ขาลง", "Falling")}</div>
-                <div className="sum-kv" style={{ color: RED, fontSize: "1rem" }}>
-                  {fmt(downTrend)}
-                </div>
-              </div>
-            </div>
             <div style={{ fontSize: "0.65rem", color: "var(--text-muted)", marginBottom: "0.3rem" }}>
               {tr("คาดการณ์ Stock (Next-0)", "Stock forecast (Next-0)")}
             </div>
@@ -451,7 +365,7 @@ export default function SummaryTab({ onGoToItem }: { onGoToItem: (itemNoRaw: str
               <span className="fcv">{fmt(totalStock)}</span>
             </div>
             <div className="fcrow">
-              <span className="fcl">{tr("คาด Next-1 รวม", "Forecast Next-1 total")}</span>
+              <span className="fcl">{tr("คาด Next-0 รวม", "Forecast Next-0 total")}</span>
               <span className="fcv" style={{ color: totalInvNext > totalStock ? GREEN : RED }}>
                 {fmt(totalInvNext)}
               </span>
