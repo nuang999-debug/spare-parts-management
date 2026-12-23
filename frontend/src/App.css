@@ -1998,3 +1998,33 @@ h2 + p {
   margin-top: 0.2rem;
   line-height: 1.4;
 }
+
+/* "One-off sales spike" tag beside the part name; 18px high so the row stays at 32px. */
+.spike-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.spike-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spike-badge {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--warning);
+  background: color-mix(in srgb, var(--warning) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+}

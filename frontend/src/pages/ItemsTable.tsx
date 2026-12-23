@@ -24,6 +24,7 @@ import KpiBar, { type KpiFilter } from "../components/KpiBar";
 import { AlertOctagon, Download, Eye, EyeOff, Filter, MoreHorizontal, RefreshCw, Trash2, X } from "lucide-react";
 import { thaiMonthLabel } from "../lib/thaiMonths";
 import { nextCellTone } from "../lib/analysis";
+import { findSalesSpike } from "../lib/salesSpike";
 import { provisionLongLabel, provisionMonths, provisionShortLabel, provisionTone } from "../lib/provision";
 import { exportCSV } from "../lib/exportCsv";
 import { dateLocale, tr, useLang } from "../lib/i18n";
@@ -112,6 +113,10 @@ const columnHelper = createColumnHelper<ItemListRow>();
  * so รหัส/ชื่ออะไหล่ stay visible while the rest of the table scrolls — avoids position:sticky
  * on table cells entirely, since that combination is unreliable across browsers/rendering engines. */
 const FROZEN_COLUMN_IDS = new Set(["itemNoRaw", "description"]);
+
+/** Hidden on trial (Dec 2026) to thin the table out; remove a line to bring the column back. Both
+ *  stay in the detail panel and the CSV export. NEXT already includes PO, but does not include SO. */
+const HIDDEN_COLUMNS = { poQty: false, backorderQty: false };
 
 /** First NEXT month whose projected stock falls below Sum MIN ("time till shortage" in MRP terms),
  *  or null when NEXT-0..5 all stay at or above it (or the item has no Sum MIN). */
@@ -204,6 +209,27 @@ const columns = [
       filterType: "text",
       filterTitle: () => tr("ค้นหาจากชื่อ และ Description 2", "Searches the name and Description 2"),
       label: () => tr("ชื่ออะไหล่", "Part name"),
+    },
+    cell: (info) => {
+      const spike = findSalesSpike(info.row.original.usageHistory);
+      if (!spike) return info.getValue();
+      const month = thaiMonthLabel(spike.monthIndex - 12);
+      const qty = spike.qty.toLocaleString("en-US");
+      const usual = spike.usual.toLocaleString("en-US", { maximumFractionDigits: 1 });
+      return (
+        <span className="spike-cell">
+          <span className="spike-name" title={info.getValue() ?? undefined}>{info.getValue()}</span>
+          <span
+            className="spike-badge"
+            title={tr(
+              `${month} ขาย ${qty} ชิ้น แต่เดือนอื่นเฉลี่ย ${usual} ชิ้น ทำให้ AVG/M6 และ NEXT คิดยอดขายสูงเกินจริง ตรวจสอบก่อนสั่งซื้อ`,
+              `Sold ${qty} in ${month} but ${usual} a month otherwise, so AVG/M6 and NEXT overstate demand. Check before ordering`
+            )}
+          >
+            {tr("ยอดผิดปกติ", "Spike")}
+          </span>
+        </span>
+      );
     },
   }),
   columnHelper.accessor((row) => shortageMonth(row), {
@@ -532,7 +558,7 @@ export default function ItemsTable({
     columns,
     // Matches the original's resize floor exactly: `Math.max(40, ...)` when dragging a th-resizer.
     defaultColumn: { minSize: 40 },
-    state: { sorting, columnFilters, columnSizing },
+    state: { sorting, columnFilters, columnSizing, columnVisibility: HIDDEN_COLUMNS },
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
     onColumnSizingChange: setColumnSizing,
@@ -633,7 +659,7 @@ export default function ItemsTable({
     };
   }, [rows.length]);
 
-  const leafColumns = table.getAllLeafColumns();
+  const leafColumns = table.getVisibleLeafColumns();
   const frozenLeafColumns = leafColumns.filter((c) => FROZEN_COLUMN_IDS.has(c.id));
   const scrollLeafColumns = leafColumns.filter((c) => !FROZEN_COLUMN_IDS.has(c.id));
   const columnOrder = leafColumns.map((c) => c.id);

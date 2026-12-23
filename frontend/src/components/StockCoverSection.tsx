@@ -219,7 +219,7 @@ export default function StockCoverSection({ onGoToItem }: { onGoToItem: (itemNoR
     });
     const belowMin = planned.filter((d) => d.stockQty < (d.sumMin ?? 0)).length;
 
-    // Whole-group picture, summed the same way as the Overview's "Stock vs NEXT" chart.
+    // Whole-group picture, summed the same way as the "Stock vs NEXT" chart above.
     const stock = planned.reduce((a, d) => a + d.stockQty, 0);
     const sumMin = planned.reduce((a, d) => a + (d.sumMin ?? 0), 0);
     const sales6 = planned.reduce((a, d) => a + (d.avgMonth6 ?? 0), 0);

@@ -1,18 +1,11 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
-  Bar,
-  BarChart,
-  CartesianGrid,
   Cell,
-  LabelList,
   Pie,
   PieChart,
-  ReferenceLine,
   ResponsiveContainer,
   Tooltip,
-  XAxis,
-  YAxis,
 } from "recharts";
 import { listItems, type ItemListRow } from "../api/items";
 import { ArtDanger, ArtForklift, ArtMoneyBag, ArtPr, ArtProvision, ArtStock } from "../components/KpiArt";
@@ -20,7 +13,6 @@ import {
   buildCategoryMinBreakdown,
   buildProvisionSummary,
   buildSummaryData,
-  calcMonthsToNormal,
   type ChangeRow,
 } from "../lib/summary";
 import { provisionShortLabel, provisionTone } from "../lib/provision";
@@ -28,8 +20,6 @@ import { tr, useLang } from "../lib/i18n";
 import { exportSumMinChangeExcel, exportSumMinSheet, exportUsageContinuitySheet } from "../lib/summaryExport";
 
 // Theme variables, not hex: charts and colored text follow whichever theme is active.
-const CHART_MUTED = "var(--text-muted2)";
-const CHART_GRID = "var(--border)";
 const GREEN = "var(--success)";
 const RED = "var(--danger)";
 const BLUE = "var(--accent2)";
@@ -47,7 +37,6 @@ const TOOLTIP_STYLE = {
 // actually reach those inner elements.
 const TOOLTIP_ITEM_STYLE = { color: TOOLTIP_STYLE.color };
 const TOOLTIP_LABEL_STYLE = { color: TOOLTIP_STYLE.color };
-const AXIS_TICK = { fontSize: 11, fill: CHART_MUTED };
 
 function fmt(n: number, digits = 0): string {
   return n.toLocaleString("en-US", { maximumFractionDigits: digits });
@@ -136,7 +125,6 @@ export default function SummaryTab({ onGoToItem }: { onGoToItem: (itemNoRaw: str
     downTrend,
     flatTrend,
     totalNext,
-    sumMinTotal,
     contItems,
     discItems,
   } = summary;
@@ -167,32 +155,6 @@ export default function SummaryTab({ onGoToItem }: { onGoToItem: (itemNoRaw: str
     { name: tr("ขาลง", "Falling"), value: downTrend, color: RED },
   ];
 
-  const stockVsNext = [
-    { label: tr("ปัจจุบัน", "Now"), value: totalStock, isCurrent: true },
-    { label: "Next-0", value: totalNext[0], isCurrent: false },
-    { label: "Next-1", value: totalNext[1], isCurrent: false },
-    { label: "Next-2", value: totalNext[2], isCurrent: false },
-    { label: "Next-3", value: totalNext[3], isCurrent: false },
-    { label: "Next-4", value: totalNext[4], isCurrent: false },
-    { label: "Next-5", value: totalNext[5], isCurrent: false },
-  ].map((d) => ({ ...d, pct: sumMinTotal > 0 ? ((d.value - sumMinTotal) / sumMinTotal) * 100 : 0 }));
-
-  function StockVsNextPctLabel(props: { x?: string | number; y?: string | number; width?: string | number; index?: number }) {
-    const x = Number(props.x ?? 0);
-    const y = Number(props.y ?? 0);
-    const width = Number(props.width ?? 0);
-    const index = props.index ?? 0;
-    if (sumMinTotal <= 0) return null;
-    const pct = stockVsNext[index]?.pct ?? 0;
-    return (
-      <text x={x + width / 2} y={y - 6} textAnchor="middle" fontSize={11} fontWeight={700} fill={pct >= 0 ? GREEN : RED}>
-        {pct >= 0 ? "+" : ""}
-        {pct.toFixed(0)}%
-      </text>
-    );
-  }
-  const eta = calcMonthsToNormal(totalStock, totalNext, sumMinTotal);
-  const curPct = sumMinTotal > 0 ? ((totalStock - sumMinTotal) / sumMinTotal) * 100 : 0;
 
   const totalInvNext = totalNext[0];
   const invPct = totalStock > 0 ? ((totalInvNext - totalStock) / totalStock) * 100 : 0;
@@ -407,91 +369,37 @@ export default function SummaryTab({ onGoToItem }: { onGoToItem: (itemNoRaw: str
         </div>
       )}
 
-      <div className="sum-two">
-        <div className="sum-sec">
-          <div className="sum-sec-hd">{tr("📦 สัดส่วนแนวโน้มการใช้ (6 เดือน)", "📦 Usage trend mix (6 months)")}</div>
-          <div className="sum-sec-bd">
-            {trendTotal === 0 ? (
-              <p>{tr("ไม่มีข้อมูล", "No data")}</p>
-            ) : (
-              <div className="donut-row">
-                <ResponsiveContainer width="55%" height={200}>
-                  <PieChart>
-                    <Pie data={donutData} dataKey="value" innerRadius={50} outerRadius={80} paddingAngle={2}>
-                      {donutData.map((d, i) => (
-                        <Cell key={i} fill={d.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
-                  </PieChart>
-                </ResponsiveContainer>
-                <div className="donut-legend">
-                  <div className="donut-total">
-                    {fmt(trendTotal)}
-                    <span>{tr("รายการ", "items")}</span>
-                  </div>
-                  {donutData.map((d) => (
-                    <div className="donut-legend-item" key={d.name}>
-                      <span className="donut-dot" style={{ background: d.color }} />
-                      {d.name} {fmt(d.value)} ({trendTotal ? ((d.value / trendTotal) * 100).toFixed(1) : "0.0"}%)
-                    </div>
-                  ))}
+      <div className="sum-sec">
+        <div className="sum-sec-hd">{tr("📦 สัดส่วนแนวโน้มการใช้ (6 เดือน)", "📦 Usage trend mix (6 months)")}</div>
+        <div className="sum-sec-bd">
+          {trendTotal === 0 ? (
+            <p>{tr("ไม่มีข้อมูล", "No data")}</p>
+          ) : (
+            <div className="donut-row">
+              <ResponsiveContainer width="55%" height={200}>
+                <PieChart>
+                  <Pie data={donutData} dataKey="value" innerRadius={50} outerRadius={80} paddingAngle={2}>
+                    {donutData.map((d, i) => (
+                      <Cell key={i} fill={d.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip contentStyle={TOOLTIP_STYLE} itemStyle={TOOLTIP_ITEM_STYLE} labelStyle={TOOLTIP_LABEL_STYLE} />
+                </PieChart>
+              </ResponsiveContainer>
+              <div className="donut-legend">
+                <div className="donut-total">
+                  {fmt(trendTotal)}
+                  <span>{tr("รายการ", "items")}</span>
                 </div>
+                {donutData.map((d) => (
+                  <div className="donut-legend-item" key={d.name}>
+                    <span className="donut-dot" style={{ background: d.color }} />
+                    {d.name} {fmt(d.value)} ({trendTotal ? ((d.value / trendTotal) * 100).toFixed(1) : "0.0"}%)
+                  </div>
+                ))}
               </div>
-            )}
-          </div>
-        </div>
-
-        <div className="sum-sec">
-          <div className="sum-sec-hd">
-            {tr("📐 Stock ปัจจุบัน vs คาดการณ์ Next-0..5 (รวมทั้งหมด)", "📐 Current stock vs forecast Next-0..5 (all items)")}
-          </div>
-          <div className="sum-sec-bd">
-            <ResponsiveContainer width="100%" height={200}>
-              <BarChart data={stockVsNext} margin={{ top: 24 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID} />
-                <XAxis dataKey="label" tick={AXIS_TICK} />
-                <YAxis tick={AXIS_TICK} />
-                <Tooltip
-                  contentStyle={TOOLTIP_STYLE}
-                  itemStyle={TOOLTIP_ITEM_STYLE}
-                  labelStyle={TOOLTIP_LABEL_STYLE}
-                  formatter={(v) => (typeof v === "number" ? v.toFixed(2) : v)}
-                />
-                {sumMinTotal > 0 && (
-                  <ReferenceLine y={sumMinTotal} stroke={RED} strokeDasharray="4 4" label="SUM MIN" />
-                )}
-                <Bar dataKey="value" activeBar={false}>
-                  {stockVsNext.map((d, i) => (
-                    <Cell key={i} fill={d.isCurrent ? BLUE : d.value < sumMinTotal ? RED : GREEN} />
-                  ))}
-                  <LabelList dataKey="value" content={StockVsNextPctLabel} />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-            <div id="inv-bar-summary">
-              <p style={{ fontSize: "0.85rem" }}>
-                {sumMinTotal > 0 ? (
-                  <>
-                    {curPct >= 0 ? "+" : ""}
-                    {curPct.toFixed(1)}% ({curPct >= 0 ? tr("สูงกว่า", "above") : tr("ต่ำกว่า", "below")} SUM MIN) — {fmt(totalStock)} /{" "}
-                    {fmt(sumMinTotal)}
-                  </>
-                ) : (
-                  "-"
-                )}
-              </p>
-              {totalStock >= sumMinTotal ? (
-                <p style={{ color: GREEN }}>{tr("✅ อยู่ในระดับปกติแล้ว", "✅ Already at a normal level")}</p>
-              ) : eta?.found ? (
-                <p style={{ color: "var(--warning)" }}>
-                  📅 {eta.label} (~{eta.monthIdx} {tr("เดือน", "months")})
-                </p>
-              ) : (
-                <p style={{ color: RED }}>{tr("⚠️ เกิน 5 เดือนข้างหน้า", "⚠️ More than 5 months ahead")}</p>
-              )}
             </div>
-          </div>
+          )}
         </div>
       </div>
 

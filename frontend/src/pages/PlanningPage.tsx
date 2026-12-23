@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from "react";
-import { BarChart3, LineChart, Printer, Table2 } from "lucide-react";
+import { BarChart3, LineChart, Package, Printer, Table2 } from "lucide-react";
 import ItemsTable from "./ItemsTable";
 import { tr, useLang } from "../lib/i18n";
 import SummaryTab from "./SummaryTab";
 import SalesTab from "./SalesTab";
+import StockTab from "./StockTab";
 
-type Tab = "plan" | "sum" | "sales";
+type Tab = "plan" | "sum" | "sales" | "stock";
 
 export default function PlanningPage() {
   // Router outlets don't re-render with AppShell, so each page subscribes itself.
@@ -34,6 +35,7 @@ export default function PlanningPage() {
           {tabButton("plan", <Table2 size={15} strokeWidth={1.8} aria-hidden />, tr("ตารางวางแผน", "Planning table"))}
           {tabButton("sum", <BarChart3 size={15} strokeWidth={1.8} aria-hidden />, tr("สรุปภาพรวม", "Overview"))}
           {tabButton("sales", <LineChart size={15} strokeWidth={1.8} aria-hidden />, tr("ยอดขาย", "Sales"))}
+          {tabButton("stock", <Package size={15} strokeWidth={1.8} aria-hidden />, tr("สต็อก", "Stock"))}
         </div>
         {tab === "sum" && (
           <button type="button" className="print-btn" onClick={() => window.print()}>
@@ -46,8 +48,10 @@ export default function PlanningPage() {
           <ItemsTable pendingItemNo={pendingItemNo} onPendingItemHandled={() => setPendingItemNo(null)} />
         ) : tab === "sum" ? (
           <SummaryTab onGoToItem={goToItem} />
-        ) : (
+        ) : tab === "sales" ? (
           <SalesTab onGoToItem={goToItem} />
+        ) : (
+          <StockTab onGoToItem={goToItem} />
         )}
       </div>
     </div>
