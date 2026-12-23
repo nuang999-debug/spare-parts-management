@@ -50,9 +50,9 @@ const SECTIONS: Array<[string, string, string]> = [
 // inline styles both resolve var() at paint time).
 const CHART_MUTED = "var(--text-muted2)";
 const CHART_GRID = "var(--border)";
-const CHART_ACCENT = "var(--accent)";
-const CHART_ACCENT3 = "var(--accent3)";
-const CHART_DANGER = "var(--danger)";
+const CHART_ACCENT = "var(--chart-1)";
+const CHART_OK = "var(--chart-good)";
+const CHART_DANGER = "var(--chart-bad)";
 const TOOLTIP_STYLE = {
   background: "var(--card)",
   border: "1px solid var(--border)",
@@ -482,11 +482,11 @@ export default function ItemDetailPanel({ itemId, onClose }: { itemId: number; o
                     />
                     <Bar dataKey="value" activeBar={false} isAnimationActive={false}>
                       {forecastChartData.map((d, i) => (
-                        <Cell key={i} fill={item.sumMin != null && d.value < item.sumMin ? CHART_DANGER : CHART_ACCENT3} />
+                        <Cell key={i} fill={item.sumMin != null && d.value < item.sumMin ? CHART_DANGER : CHART_OK} />
                       ))}
                     </Bar>
                     {item.sumMin != null && (
-                      <ReferenceLine y={item.sumMin} stroke={CHART_DANGER} strokeDasharray="4 4" label="MIN" />
+                      <ReferenceLine y={item.sumMin} stroke={CHART_DANGER} strokeDasharray="4 4" label={{ value: "MIN", position: "insideTopRight", fontSize: 11, fill: "var(--danger)" }} />
                     )}
                   </BarChart>
                 </ResponsiveContainer>

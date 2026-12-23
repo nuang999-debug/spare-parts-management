@@ -11,9 +11,9 @@ type Trend = "UP" | "FLAT" | "DOWN";
 type Group = "all" | "short" | "excess";
 
 const TRENDS: { id: Trend; label: () => string; color: string }[] = [
-  { id: "UP", label: () => tr("ขาขึ้น", "Rising"), color: "var(--success)" },
+  { id: "UP", label: () => tr("ขาขึ้น", "Rising"), color: "var(--chart-good)" },
   { id: "FLAT", label: () => tr("ทรงตัว", "Flat"), color: "var(--flat)" },
-  { id: "DOWN", label: () => tr("ขาลง", "Falling"), color: "var(--danger)" },
+  { id: "DOWN", label: () => tr("ขาลง", "Falling"), color: "var(--chart-bad)" },
 ];
 
 const groupLabel = (g: Group) =>
@@ -30,7 +30,7 @@ const th: CSSProperties = { padding: "0.3rem 0.5rem", fontWeight: 500, whiteSpac
 const td: CSSProperties = { padding: "0.3rem 0.5rem", borderTop: "1px solid var(--border)", whiteSpace: "nowrap" };
 const tdNum: CSSProperties = { ...td, textAlign: "right", fontFamily: "var(--font-mono)" };
 const right: CSSProperties = { textAlign: "right" };
-const thSticky: CSSProperties = { ...th, position: "sticky", top: 0, zIndex: 1, background: "var(--card)", boxShadow: "inset 0 -1px 0 var(--border)" };
+const thSticky: CSSProperties = { ...th, position: "sticky", top: 0, zIndex: 1, background: "var(--th-bg)", color: "var(--th-text)", boxShadow: "inset 0 -1px 0 var(--border)" };
 const headRow: CSSProperties = { color: "var(--text-muted)", fontSize: "0.68rem", textAlign: "left" };
 
 export default function TrendStockSection({ items, onGoToItem }: { items: ItemListRow[]; onGoToItem: (itemNoRaw: string) => void }) {

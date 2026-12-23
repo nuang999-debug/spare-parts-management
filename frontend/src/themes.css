@@ -1,0 +1,583 @@
+/* Color themes. Each block's chart, surface and text colors were sampled from a reference dashboard
+   the user picked. Three kinds of the same color exist on purpose:
+   --chart-*  fills, exactly as sampled
+   --big-*    the same hue for large KPI numbers, moved only as far as 3:1 contrast on a card
+   the rest   small text, moved to at least 4.5:1 on every surface it sits on
+   Red / amber / green mean critical / warning / normal in every theme. */
+
+/* Navy MRP */
+:root,
+:root[data-theme="navy"] {
+  color-scheme: light;
+  --bg: #f5f5f5;
+  --surf: #fdfdfd;
+  --card: #fdfdfd;
+  --card2: #eff2fa;
+  --border: #dcdfe6;
+  --border-strong: #b3b9c6;
+
+  --text: #0a0a26;
+  --text-muted: #6d6d6d;
+  --text-muted2: #606060;
+  --accent: #0d5aa6;
+  --accent-hover: #0b4f92;
+  --on-accent: #ffffff;
+  --accent2: #0d5aa6;
+  --accent3: #287c44;
+  --danger: #b12513;
+  --warning: #7a5a02;
+  --success: #1e6a35;
+  --flat: #6d6d6d;
+
+  --chart-1: #0d5aa6;
+  --chart-2: #f3b303;
+  --chart-good: #2a964b;
+  --chart-warn: #f3b303;
+  --chart-bad: #e8432e;
+  --big-accent: #0d5aa6;
+  --big-accent2: #0d5aa6;
+  --big-accent3: #319753;
+  --big-danger: #e8432e;
+  --big-warning: #bc8a02;
+  --big-success: #2a964b;
+
+  --head-bg: #011b40;
+  --head-text: #ffffff;
+  --seg-on-bg: #ffffff;
+  --seg-on-text: #0d5aa6;
+  --nav-bg: #011b40;
+  --nav-text: #c3cfe2;
+  --nav-on-bg: #0d5aa6;
+  --nav-on-text: #ffffff;
+  --th-bg: #0b2049;
+  --th-text: #ffffff;
+
+  --scroll-track: #eff2fa;
+  --scroll-thumb: #b3b9c6;
+  --card-shadow: 0 1px 4px rgba(20, 35, 70, 0.08);
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 9px;
+}
+
+/* Royal Blue */
+:root[data-theme="royal"] {
+  color-scheme: light;
+  --bg: #f5f6fa;
+  --surf: #fdfefe;
+  --card: #fdfefe;
+  --card2: #eef1f4;
+  --border: #dfe5ee;
+  --border-strong: #b9c6da;
+
+  --text: #0c0909;
+  --text-muted: #6c6c6d;
+  --text-muted2: #515356;
+  --accent: #0054d0;
+  --accent-hover: #004ab7;
+  --on-accent: #ffffff;
+  --accent2: #083a8c;
+  --accent3: #446398;
+  --danger: #b3191e;
+  --warning: #8f4b0a;
+  --success: #1d6a39;
+  --flat: #6c6c6d;
+
+  --chart-1: #096cff;
+  --chart-2: #83c1ff;
+  --chart-good: #2fae5d;
+  --chart-warn: #f08c2e;
+  --chart-bad: #e5484d;
+  --big-accent: #096cff;
+  --big-accent2: #083a8c;
+  --big-accent3: #446398;
+  --big-danger: #e5484d;
+  --big-warning: #e07510;
+  --big-success: #2da659;
+
+  --head-bg: #123073;
+  --head-text: #ffffff;
+  --seg-on-bg: #ffffff;
+  --seg-on-text: #096cff;
+  --nav-bg: #fdfefe;
+  --nav-text: #33363c;
+  --nav-on-bg: #025dfb;
+  --nav-on-text: #ffffff;
+  --th-bg: #eef0f4;
+  --th-text: #5d6067;
+
+  --scroll-track: #eef1f4;
+  --scroll-thumb: #b9c6da;
+  --card-shadow: 0 1px 4px rgba(20, 35, 70, 0.08);
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* Bright Sky */
+:root[data-theme="sky"] {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --surf: #fcfbfc;
+  --card: #fcfbfc;
+  --card2: #e4f0fe;
+  --border: #e4e8ee;
+  --border-strong: #bfcad9;
+
+  --text: #1a1d29;
+  --text-muted: #656c75;
+  --text-muted2: #555b66;
+  --accent: #0152cc;
+  --accent-hover: #0148b4;
+  --on-accent: #ffffff;
+  --accent2: #1458bb;
+  --accent3: #7248f4;
+  --danger: #b21010;
+  --warning: #805105;
+  --success: #066848;
+  --flat: #656c75;
+
+  --chart-1: #5498fe;
+  --chart-2: #f19909;
+  --chart-good: #09a774;
+  --chart-warn: #f19909;
+  --chart-bad: #ee4444;
+  --big-accent: #458ffe;
+  --big-accent2: #498bec;
+  --big-accent3: #9b7df7;
+  --big-danger: #ee4444;
+  --big-warning: #ca8008;
+  --big-success: #09a271;
+
+  --head-bg: #0d6dfe;
+  --head-text: #ffffff;
+  --seg-on-bg: #fcfbfc;
+  --seg-on-text: #086afe;
+  --nav-bg: #fcfbfc;
+  --nav-text: #3c424d;
+  --nav-on-bg: #e4f0fe;
+  --nav-on-text: #0161f0;
+  --th-bg: #fcfbfc;
+  --th-text: #1b6ee7;
+
+  --scroll-track: #e4f0fe;
+  --scroll-thumb: #bfcad9;
+  --card-shadow: 0 1px 4px rgba(20, 35, 70, 0.08);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+}
+
+/* Teal Office */
+:root[data-theme="teal"] {
+  color-scheme: light;
+  --bg: #f5f6f9;
+  --surf: #fdfdfe;
+  --card: #fdfdfe;
+  --card2: #ecf5f4;
+  --border: #e3e9ec;
+  --border-strong: #b9c8cb;
+
+  --text: #010410;
+  --text-muted: #6b6e74;
+  --text-muted2: #262d3a;
+  --accent: #0e6961;
+  --accent-hover: #0c5c55;
+  --on-accent: #ffffff;
+  --accent2: #015ab3;
+  --accent3: #9c4bad;
+  --danger: #b61b1b;
+  --warning: #954a06;
+  --success: #276c2c;
+  --flat: #6b6e74;
+
+  --chart-1: #159f93;
+  --chart-2: #015ab3;
+  --chart-good: #2f8235;
+  --chart-warn: #f68b2a;
+  --chart-bad: #e23b3b;
+  --big-accent: #159f93;
+  --big-accent2: #015ab3;
+  --big-accent3: #9c4bad;
+  --big-danger: #e23b3b;
+  --big-warning: #e3710a;
+  --big-success: #2f8235;
+
+  --head-bg: #fdfdfe;
+  --head-text: #010410;
+  --seg-on-bg: #fdfdfe;
+  --seg-on-text: #117f76;
+  --nav-bg: #fdfdfe;
+  --nav-text: #03060d;
+  --nav-on-bg: #138378;
+  --nav-on-text: #ffffff;
+  --th-bg: #ecf5f4;
+  --th-text: #262d3a;
+
+  --scroll-track: #ecf5f4;
+  --scroll-thumb: #b9c8cb;
+  --card-shadow: 0 1px 4px rgba(20, 35, 70, 0.08);
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* Fresh Mint */
+:root[data-theme="mint"] {
+  color-scheme: light;
+  --bg: #cbeddd;
+  --surf: #fbfcfe;
+  --card: #fbfcfe;
+  --card2: #e4f5ed;
+  --border: #d3e6dc;
+  --border-strong: #94c9b0;
+
+  --text: #39393a;
+  --text-muted: #616163;
+  --text-muted2: #56555b;
+  --accent: #026439;
+  --accent-hover: #025832;
+  --on-accent: #ffffff;
+  --accent2: #06623a;
+  --accent3: #035463;
+  --danger: #a6120f;
+  --warning: #6b5202;
+  --success: #06643b;
+  --flat: #616163;
+
+  --chart-1: #0aa763;
+  --chart-2: #fbc20b;
+  --chart-good: #0aa763;
+  --chart-warn: #fbc20b;
+  --chart-bad: #ef5350;
+  --big-accent: #03a55e;
+  --big-accent2: #0aa562;
+  --big-accent3: #035463;
+  --big-danger: #ef5350;
+  --big-warning: #b78c03;
+  --big-success: #0aa763;
+
+  --head-bg: #cbeddd;
+  --head-text: #2b2f2d;
+  --seg-on-bg: #fbfcfe;
+  --seg-on-text: #02824a;
+  --nav-bg: #eaedf2;
+  --nav-text: #4e5257;
+  --nav-on-bg: #fbfcfe;
+  --nav-on-text: #02824a;
+  --th-bg: #eaedf2;
+  --th-text: #39393a;
+
+  --scroll-track: #e4f5ed;
+  --scroll-thumb: #94c9b0;
+  --card-shadow: 0 1px 4px rgba(20, 35, 70, 0.08);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+/* Soft Slate */
+:root[data-theme="slate"] {
+  color-scheme: dark;
+  --bg: #252531;
+  --surf: #353642;
+  --card: #353642;
+  --card2: #3b3b47;
+  --border: #646572;
+  --border-strong: #82838d;
+
+  --text: #d2d3da;
+  --text-muted: #adaeb9;
+  --text-muted2: #c0c0c9;
+  --accent: #8dcde4;
+  --accent-hover: #9bd3e7;
+  --on-accent: #0b1220;
+  --accent2: #8bcdf7;
+  --accent3: #a0a1eb;
+  --danger: #f1b9ba;
+  --warning: #f8b821;
+  --success: #55da95;
+  --flat: #adaeb9;
+
+  --chart-1: #5bcca3;
+  --chart-2: #ce8c42;
+  --chart-good: #24a562;
+  --chart-warn: #d49707;
+  --chart-bad: #dc4f51;
+  --big-accent: #30a2cc;
+  --big-accent2: #229ff0;
+  --big-accent3: #7677e2;
+  --big-danger: #dc4f51;
+  --big-warning: #d49707;
+  --big-success: #24a562;
+
+  --head-bg: #252531;
+  --head-text: #d2d3da;
+  --seg-on-bg: #3b3b47;
+  --seg-on-text: #4fb1d6;
+  --nav-bg: #2f303b;
+  --nav-text: #bfc0c9;
+  --nav-on-bg: #434451;
+  --nav-on-text: #5bcca3;
+  --th-bg: #3b3b47;
+  --th-text: #c0c0c9;
+
+  --scroll-track: #3b3b47;
+  --scroll-thumb: #82838d;
+  --card-shadow: none;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+}
+
+/* Midnight Cyan */
+:root[data-theme="neon"] {
+  color-scheme: dark;
+  --bg: #0d1525;
+  --surf: #121a2c;
+  --card: #121a2c;
+  --card2: #1e2635;
+  --border: #25324a;
+  --border-strong: #46587a;
+
+  --text: #eef5fb;
+  --text-muted: #8e96a8;
+  --text-muted2: #c3cbd3;
+  --accent: #01f3fc;
+  --accent-hover: #1ff4fc;
+  --on-accent: #0b1220;
+  --accent2: #33ade5;
+  --accent3: #b568fb;
+  --danger: #ff7478;
+  --warning: #fc791f;
+  --success: #0dba81;
+  --flat: #8e96a8;
+
+  --chart-1: #21a6e3;
+  --chart-2: #7374f2;
+  --chart-good: #0dba81;
+  --chart-warn: #fc7315;
+  --chart-bad: #ff5a5f;
+  --big-accent: #01f3fc;
+  --big-accent2: #21a6e3;
+  --big-accent3: #ab54fb;
+  --big-danger: #ff5a5f;
+  --big-warning: #fc7315;
+  --big-success: #0dba81;
+
+  --head-bg: #0d1525;
+  --head-text: #faffff;
+  --seg-on-bg: #1e2635;
+  --seg-on-text: #01f3fc;
+  --nav-bg: #0d1525;
+  --nav-text: #cbd4dc;
+  --nav-on-bg: #17304a;
+  --nav-on-text: #01f3fc;
+  --th-bg: #1e2635;
+  --th-text: #a9b3c4;
+
+  --scroll-track: #1e2635;
+  --scroll-thumb: #46587a;
+  --card-shadow: none;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+}
+
+/* Midnight Orange */
+:root[data-theme="ember"] {
+  color-scheme: dark;
+  --bg: #0d1422;
+  --surf: #141b2a;
+  --card: #141b2a;
+  --card2: #1c2332;
+  --border: #2a3346;
+  --border-strong: #4a566e;
+
+  --text: #faffff;
+  --text-muted: #828b9c;
+  --text-muted2: #bcc3cb;
+  --accent: #fc7214;
+  --accent-hover: #fc8330;
+  --on-accent: #0b1220;
+  --accent2: #06a5fe;
+  --accent3: #9c74f6;
+  --danger: #f47882;
+  --warning: #fbb034;
+  --success: #0cba82;
+  --flat: #828b9c;
+
+  --chart-1: #fc7214;
+  --chart-2: #01a3fe;
+  --chart-good: #0cba82;
+  --chart-warn: #fbb034;
+  --chart-bad: #f04452;
+  --big-accent: #fc7214;
+  --big-accent2: #01a3fe;
+  --big-accent3: #8b5cf4;
+  --big-danger: #f04452;
+  --big-warning: #fbb034;
+  --big-success: #0cba82;
+
+  --head-bg: #111724;
+  --head-text: #faffff;
+  --seg-on-bg: #1c2332;
+  --seg-on-text: #fc7214;
+  --nav-bg: #111724;
+  --nav-text: #ccd3db;
+  --nav-on-bg: #fc711b;
+  --nav-on-text: #1a0d02;
+  --th-bg: #1c2332;
+  --th-text: #adb3bb;
+
+  --scroll-track: #1c2332;
+  --scroll-thumb: #4a566e;
+  --card-shadow: none;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+}
+
+/* ---------- parts whose colors a theme sets as a group ---------- */
+
+.sum-kc .sum-kv,
+.kval {
+  --accent: var(--big-accent);
+  --accent2: var(--big-accent2);
+  --accent3: var(--big-accent3);
+  --danger: var(--big-danger);
+  --warning: var(--big-warning);
+  --success: var(--big-success);
+}
+
+.kc,
+.sum-kc,
+.sum-sec,
+.items-table-wrap {
+  box-shadow: var(--card-shadow);
+}
+
+/* side menu */
+.side-nav {
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  border-right-color: color-mix(in srgb, var(--nav-text) 14%, var(--nav-bg));
+}
+
+.side-nav :is(.side-brand, .side-bottom) {
+  border-color: color-mix(in srgb, var(--nav-text) 16%, var(--nav-bg));
+}
+
+.side-nav :is(.side-brand-text, .side-brand-text small, .side-section, .side-user-name, .side-theme, .side-link),
+.side-nav button[type="button"].icon-btn:not(.on) {
+  color: var(--nav-text);
+}
+
+.side-nav .side-link:not(.active):hover,
+.side-nav button[type="button"].icon-btn:not(.on):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--nav-text) 12%, var(--nav-bg));
+  color: var(--nav-text);
+}
+
+.side-nav .side-link.active {
+  background: var(--nav-on-bg);
+  color: var(--nav-on-text);
+}
+
+.side-nav .side-avatar {
+  background: var(--nav-on-bg);
+  color: var(--nav-on-text);
+}
+
+.side-nav .side-lang,
+.side-nav .side-theme select {
+  background: color-mix(in srgb, var(--nav-text) 8%, var(--nav-bg));
+  border-color: color-mix(in srgb, var(--nav-text) 24%, var(--nav-bg));
+}
+
+.side-nav .side-theme select {
+  color: var(--nav-text);
+}
+
+.side-nav .side-theme select option {
+  background: var(--card);
+  color: var(--text);
+}
+
+.side-nav button[type="button"].side-lang-btn {
+  color: var(--nav-text);
+}
+
+.side-nav button[type="button"].side-lang-btn.on,
+.side-nav button[type="button"].side-lang-btn.on:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* page header band: runs to the edges of .app-content (padding 1rem 1.25rem) */
+.app-content .tabs-bar {
+  margin: -1rem -1.25rem 0.9rem;
+  padding: 0.6rem 1.25rem;
+  background: var(--head-bg);
+  border-bottom: 1px solid color-mix(in srgb, var(--head-text) 12%, var(--head-bg));
+}
+
+.tabs-bar .page-title {
+  color: var(--head-text);
+}
+
+.tabs-bar .seg {
+  background: color-mix(in srgb, var(--head-text) 10%, var(--head-bg));
+  border-color: color-mix(in srgb, var(--head-text) 22%, var(--head-bg));
+}
+
+.tabs-bar button[type="button"].seg-btn,
+.tabs-bar button[type="button"].seg-btn:hover:not(:disabled) {
+  color: var(--head-text);
+}
+
+.tabs-bar button[type="button"].seg-btn.on,
+.tabs-bar button[type="button"].seg-btn.on:hover:not(:disabled) {
+  background: var(--seg-on-bg);
+  color: var(--seg-on-text);
+}
+
+/* table headers */
+.items-table thead tr.lrow th,
+.sum-sec-bd table thead :is(th, td),
+.app-content table:not(.items-table, .detail-panel *) thead th {
+  background: var(--th-bg);
+  color: var(--th-text);
+}
+
+.sum-sec-hd {
+  color: var(--text);
+}
+
+/* Bright Sky: a colored edge tells the KPI cards apart */
+:root[data-theme="sky"] :is(.kc, .sum-kc) {
+  border-top: 3px solid var(--kc, var(--chart-1));
+}
+
+:root[data-theme="sky"] .sum-kc:nth-child(2) { --kc: #a68bf8; }
+:root[data-theme="sky"] .sum-kc:nth-child(3) { --kc: var(--chart-good); }
+:root[data-theme="sky"] .sum-kc:nth-child(4) { --kc: var(--chart-warn); }
+:root[data-theme="sky"] .sum-kc:nth-child(5) { --kc: var(--chart-bad); }
+
+/* its header is light enough that a lighter tab strip would wash out the white labels */
+:root[data-theme="sky"] .tabs-bar .seg {
+  background: color-mix(in srgb, #000 12%, var(--head-bg));
+}
+
+.side-nav button[type="button"].icon-btn.side-garden-toggle.on {
+  color: var(--chart-good);
+}
+
+/* Overview tables were laid out for a header without a fill: keep the outer cells off its edges */
+.sum-sec-bd table tr > :first-child {
+  padding-left: 0.6rem !important;
+}
+
+.sum-sec-bd table tr > :last-child {
+  padding-right: 0.6rem !important;
+}

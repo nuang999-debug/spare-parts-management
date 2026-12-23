@@ -13,6 +13,7 @@ import LoginHistory from "./pages/audit/LoginHistory";
 import EditHistory from "./pages/audit/EditHistory";
 import "./App.css";
 import "./redesign.css";
+import "./themes.css";
 
 const queryClient = new QueryClient();
 // The full items list is ~12 MB, so don't re-download it on every window focus or page switch.

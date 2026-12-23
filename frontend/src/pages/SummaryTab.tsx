@@ -199,7 +199,7 @@ export default function SummaryTab({ onGoToItem }: { onGoToItem: (itemNoRaw: str
                     {tr("Stock รวม (ชิ้น)", "Total stock (pcs)")}
                   </td>
                   <td
-                    style={{ padding: "0.3rem 0.4rem 0.15rem", textAlign: "center", borderBottom: "1px solid var(--border-strong)", color: GREEN }}
+                    style={{ padding: "0.3rem 0.4rem 0.15rem", textAlign: "center", borderBottom: "1px solid var(--border-strong)" }}
                     colSpan={2}
                   >
                     {tr("มี MIN.ST", "With MIN.ST")}
@@ -216,7 +216,7 @@ export default function SummaryTab({ onGoToItem }: { onGoToItem: (itemNoRaw: str
                   <td style={{ padding: "0.15rem 0.4rem 0.4rem", textAlign: "right" }}>{tr("Stock (ชิ้น)", "Stock (pcs)")}</td>
                   <td style={{ padding: "0.15rem 0.4rem 0.4rem", textAlign: "right" }}>SKU</td>
                   <td style={{ padding: "0.15rem 0.4rem 0.4rem", textAlign: "right" }}>{tr("Stock (ชิ้น)", "Stock (pcs)")}</td>
-                  <td style={{ padding: "0.15rem 0.4rem 0.4rem", textAlign: "right", color: BLUE }}>SKU (Stock&gt;0)</td>
+                  <td style={{ padding: "0.15rem 0.4rem 0.4rem", textAlign: "right" }}>SKU (Stock&gt;0)</td>
                 </tr>
               </thead>
               <tbody style={{ fontFamily: "var(--font-mono)" }}>

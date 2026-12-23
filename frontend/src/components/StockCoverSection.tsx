@@ -40,7 +40,7 @@ const th: CSSProperties = { padding: "0.3rem 0.5rem", fontWeight: 500, whiteSpac
 const td: CSSProperties = { padding: "0.3rem 0.5rem", borderTop: "1px solid var(--border)", whiteSpace: "nowrap" };
 const tdNum: CSSProperties = { ...td, textAlign: "right", fontFamily: "var(--font-mono)" };
 // Header cells of the scrolling part list stay put while the rows scroll under them.
-const thSticky: CSSProperties = { ...th, position: "sticky", top: 0, zIndex: 1, background: "var(--card)", boxShadow: "inset 0 -1px 0 var(--border)" };
+const thSticky: CSSProperties = { ...th, position: "sticky", top: 0, zIndex: 1, background: "var(--th-bg)", color: "var(--th-text)", boxShadow: "inset 0 -1px 0 var(--border)" };
 const tdModel: CSSProperties = { ...td, maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis", color: "var(--text-muted)" };
 
 function exportBucket(bucket: Bucket, rows: ItemListRow[]) {

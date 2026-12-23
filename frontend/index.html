@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Spare Parts Management</title>
     <script>
-      // Apply the saved theme before first paint so a non-default theme doesn't flash dark on reload.
+      // Apply the saved theme before first paint so a non-default theme doesn't flash the default one on reload.
       try {
         var t = localStorage.getItem("spareparts_theme");
         if (t && /^[a-z-]+$/.test(t)) document.documentElement.setAttribute("data-theme", t);

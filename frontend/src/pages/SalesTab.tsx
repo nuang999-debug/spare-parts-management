@@ -15,8 +15,8 @@ import { dataMonthDate, thaiMonthLabel, thaiMonthLabelTh } from "../lib/thaiMont
 
 const CHART_MUTED = "var(--text-muted2)";
 const CHART_GRID = "var(--border)";
-const PART_COLOR = "var(--accent2)";
-const MACHINE_COLOR = "var(--warning)";
+const PART_COLOR = "var(--chart-1)";
+const MACHINE_COLOR = "var(--chart-2)";
 const TOOLTIP_STYLE = { background: "var(--card)", border: "1px solid var(--border)", borderRadius: 6, fontSize: 12, color: "var(--text)" };
 const TOOLTIP_TEXT = { color: "var(--text)" };
 const AXIS_TICK = { fontSize: 11, fill: CHART_MUTED };

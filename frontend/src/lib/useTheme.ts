@@ -1,19 +1,20 @@
 import { useEffect, useState } from "react";
 
-/** Each id has a matching `:root[data-theme="<id>"]` block in App.css ("dark" is the default :root). */
+/** Each id has a matching `:root[data-theme="<id>"]` block in themes.css; the first is the default. */
 export const THEMES = [
-  { id: "dark", label: "มืด", labelEn: "Dark" },
-  { id: "light", label: "สว่าง", labelEn: "Light" },
-  { id: "latte", label: "Catppuccin Latte", labelEn: "Catppuccin Latte" },
-  { id: "nord", label: "Nord", labelEn: "Nord" },
-  { id: "tokyo", label: "Tokyo Night", labelEn: "Tokyo Night" },
-  { id: "gruvbox", label: "Gruvbox Dark", labelEn: "Gruvbox Dark" },
-  { id: "everforest", label: "Everforest", labelEn: "Everforest" },
-  { id: "dracula", label: "Dracula", labelEn: "Dracula" },
-  { id: "solarized-light", label: "Solarized Light", labelEn: "Solarized Light" },
+  { id: "navy", label: "กรมท่า", labelEn: "Navy" },
+  { id: "royal", label: "น้ำเงินรอยัล", labelEn: "Royal blue" },
+  { id: "sky", label: "ฟ้าสดใส", labelEn: "Bright sky" },
+  { id: "teal", label: "เขียวหัวเป็ด", labelEn: "Teal" },
+  { id: "mint", label: "มินต์", labelEn: "Mint" },
+  { id: "slate", label: "เทาสเลต (มืด)", labelEn: "Slate (dark)" },
+  { id: "neon", label: "ไซแอนมิดไนต์ (มืด)", labelEn: "Midnight cyan (dark)" },
+  { id: "ember", label: "ส้มมิดไนต์ (มืด)", labelEn: "Midnight orange (dark)" },
 ] as const;
 
 export type Theme = (typeof THEMES)[number]["id"];
+
+const DEFAULT_THEME: Theme = THEMES[0].id;
 
 const STORAGE_KEY = "spareparts_theme";
 
@@ -24,9 +25,9 @@ function isTheme(v: string | null): v is Theme {
 function getInitialTheme(): Theme {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    return isTheme(saved) ? saved : "dark";
+    return isTheme(saved) ? saved : DEFAULT_THEME;
   } catch {
-    return "dark";
+    return DEFAULT_THEME;
   }
 }
 

@@ -110,7 +110,7 @@ export default function StockOutlookSection({ items }: { items: ItemListRow[] })
     { label: tr("ตอนนี้", "Now"), usual: o.stock, raw: o.stock },
     ...o.usual.next.map((v, n) => ({ label: `NEXT-${n} ${thaiMonthLabel(n)}`, usual: v, raw: o.raw.next[n] })),
   ];
-  const tone = (v: number) => (v < 0 ? "var(--danger)" : v < o.sumMin ? "var(--warning)" : "var(--success)");
+  const tone = (v: number) => (v < 0 ? "var(--chart-bad)" : v < o.sumMin ? "var(--chart-warn)" : "var(--chart-good)");
 
   return (
     <div className="sum-sec">
@@ -185,7 +185,7 @@ export default function StockOutlookSection({ items }: { items: ItemListRow[] })
               )}
               <Bar dataKey="usual" name={hasSpikes ? tr("ไม่นับยอดผิดปกติ", "Without spikes") : tr("สต็อก", "Stock")} isAnimationActive={false} maxBarSize={56}>
                 {chart.map((d, i) => (
-                  <Cell key={d.label} fill={i === 0 ? "var(--accent2)" : tone(d.usual)} />
+                  <Cell key={d.label} fill={i === 0 ? "var(--chart-1)" : tone(d.usual)} />
                 ))}
                 <LabelList dataKey="usual" content={ValueLabel} />
               </Bar>
