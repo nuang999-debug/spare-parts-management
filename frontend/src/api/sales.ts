@@ -22,6 +22,9 @@ export interface NotInMinItem {
   poQty: number;
   avgMonth: number;
   provisionStatus: string | null;
+  /** Machine models the part fits, as written in the import file. */
+  forModel: string | null;
+  discontinuedModel: string | null;
   total12: number;
   total6: number;
   monthsSold: number;

@@ -70,6 +70,8 @@ function exportNotInMin(rows: NotInMinItem[], regularOnly: boolean) {
       ชื่ออะไหล่: d.description ?? "",
       CAT: d.category ?? "",
       CLASS: d.class ?? "",
+      "ใช้กับเครื่อง (For Model)": d.forModel ?? "",
+      "รุ่นที่เลิกผลิต (Discontinued Model)": d.discontinuedModel ?? "",
       "ขาย 12 เดือน": d.total12,
       "ขาย 6 เดือน": d.total6,
       "ขายกี่เดือน (จาก 12)": d.monthsSold,

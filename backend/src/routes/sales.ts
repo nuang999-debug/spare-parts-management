@@ -31,6 +31,8 @@ type NotInMinRow = {
   poQty: unknown;
   avgMonth: unknown;
   provisionStatus: string | null;
+  forModel: string | null;
+  discontinuedModel: string | null;
   total12: unknown;
   total6: unknown;
   monthsSold: unknown;
@@ -47,6 +49,8 @@ const toNotInMin = (r: NotInMinRow) => ({
   poQty: num(r.poQty),
   avgMonth: num(r.avgMonth),
   provisionStatus: r.provisionStatus,
+  forModel: r.forModel,
+  discontinuedModel: r.discontinuedModel,
   total12: num(r.total12),
   total6: num(r.total6),
   monthsSold: num(r.monthsSold),
@@ -58,7 +62,7 @@ const toNotInMin = (r: NotInMinRow) => ({
 async function notInMinItems(regularOnly: boolean, limit?: number) {
   const rows = await prisma.$queryRaw<NotInMinRow[]>`
     SELECT i.id, i."itemNoRaw", i.description, i.category, i.class, i."stockQty", i."poQty",
-           i."avgMonth", i."provisionStatus",
+           i."avgMonth", i."provisionStatus", i."forModel", i."discontinuedModel",
            SUM(h.qty) FILTER (WHERE h."monthIndex" BETWEEN 0 AND 11) AS total12,
            SUM(h.qty) FILTER (WHERE h."monthIndex" BETWEEN 6 AND 11) AS total6,
            COUNT(*) FILTER (WHERE h."monthIndex" BETWEEN 0 AND 11 AND h.qty > 0) AS "monthsSold",
