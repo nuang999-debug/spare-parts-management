@@ -375,6 +375,7 @@ export default function SalesTab({ onGoToItem }: { onGoToItem: (itemNoRaw: strin
                   <th style={th}>#</th>
                   <th style={th}>{tr("รหัส", "Code")}</th>
                   <th style={th}>{tr("ชื่ออะไหล่", "Part name")}</th>
+                  <th style={th}>{tr("ใช้กับเครื่อง (Model)", "Machine model")}</th>
                   <th style={th}>CAT</th>
                   <th style={th}>CLASS</th>
                   <th style={{ ...th, textAlign: "right" }}>{tr("ขาย 12 เดือน", "12 months")}</th>
@@ -391,6 +392,9 @@ export default function SalesTab({ onGoToItem }: { onGoToItem: (itemNoRaw: strin
                       <td style={td}>{i + 1}</td>
                       <td style={{ ...td, fontFamily: "var(--font-mono)" }}>{r.itemNoRaw}</td>
                       <td style={tdName} title={r.description ?? ""}>{r.description}</td>
+                      <td style={{ ...td, maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis", color: "var(--text-muted)" }} title={r.forModel ?? ""}>
+                        {r.forModel || "—"}
+                      </td>
                       <td style={td}>{r.category}</td>
                       <td style={td}>{r.class ?? "-"}</td>
                       <td style={tdNum}>{fmt(r.total12)}</td>

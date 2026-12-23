@@ -46,6 +46,9 @@ const value = (d: ItemListRow) => d.stockQty * (d.purchasePrice ?? 0);
 const th: CSSProperties = { padding: "0.3rem 0.5rem", fontWeight: 500, whiteSpace: "nowrap" };
 const td: CSSProperties = { padding: "0.3rem 0.5rem", borderTop: "1px solid var(--border)", whiteSpace: "nowrap" };
 const tdNum: CSSProperties = { ...td, textAlign: "right", fontFamily: "var(--font-mono)" };
+// Header cells of the scrolling part list stay put while the rows scroll under them.
+const thSticky: CSSProperties = { ...th, position: "sticky", top: 0, zIndex: 1, background: "var(--card)", boxShadow: "inset 0 -1px 0 var(--border)" };
+const tdModel: CSSProperties = { ...td, maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis", color: "var(--text-muted)" };
 
 function exportBucket(bucket: Bucket, rows: ItemListRow[]) {
   const data = rows.map((d, i) => {
@@ -309,16 +312,18 @@ export default function StockCoverSection({ onGoToItem }: { onGoToItem: (itemNoR
           </button>
         </div>
         <div style={{ overflowX: "auto", maxHeight: 360, overflowY: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.76rem" }}>
+          {/* overflow: visible overrides the app-wide table rule, which would pin the sticky header to the table instead of this scroll box */}
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.76rem", overflow: "visible" }}>
             <thead>
               <tr style={{ color: "var(--text-muted)", fontSize: "0.68rem", textAlign: "left" }}>
-                <th style={th}>{tr("รหัส", "Code")}</th>
-                <th style={th}>{tr("ชื่ออะไหล่", "Part name")}</th>
-                <th style={{ ...th, textAlign: "right" }}>Stock N0</th>
-                <th style={{ ...th, textAlign: "right" }}>AVG/M6</th>
-                <th style={{ ...th, textAlign: "right" }}>{tr("พอขาย (เดือน)", "Lasts (months)")}</th>
-                <th style={{ ...th, textAlign: "right" }}>Sum MIN</th>
-                <th style={{ ...th, textAlign: "right" }}>{tr("มูลค่า", "Value")}</th>
+                <th style={thSticky}>{tr("รหัส", "Code")}</th>
+                <th style={thSticky}>{tr("ชื่ออะไหล่", "Part name")}</th>
+                <th style={thSticky}>{tr("ใช้กับเครื่อง (Model)", "Machine model")}</th>
+                <th style={{ ...thSticky, textAlign: "right" }}>Stock N0</th>
+                <th style={{ ...thSticky, textAlign: "right" }}>AVG/M6</th>
+                <th style={{ ...thSticky, textAlign: "right" }}>{tr("พอขาย (เดือน)", "Lasts (months)")}</th>
+                <th style={{ ...thSticky, textAlign: "right" }}>Sum MIN</th>
+                <th style={{ ...thSticky, textAlign: "right" }}>{tr("มูลค่า", "Value")}</th>
               </tr>
             </thead>
             <tbody>
@@ -330,6 +335,7 @@ export default function StockCoverSection({ onGoToItem }: { onGoToItem: (itemNoR
                     <td style={{ ...td, maxWidth: 260, overflow: "hidden", textOverflow: "ellipsis" }} title={d.description ?? ""}>
                       {d.description}
                     </td>
+                    <td style={tdModel} title={d.forModel ?? ""}>{d.forModel || "—"}</td>
                     <td style={tdNum}>{fmt(d.stockQty)}</td>
                     <td style={tdNum}>{fmt(d.avgMonth6 ?? 0, 1)}</td>
                     <td style={{ ...tdNum, color: selected.bucket.tone }}>{m === null ? "—" : fmt(m, 1)}</td>
