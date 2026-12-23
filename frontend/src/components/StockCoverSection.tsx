@@ -22,12 +22,12 @@ interface Bucket {
 }
 
 const BUCKETS: Bucket[] = [
-  { id: "none", label: () => tr("ไม่มียอดขายใน 6 เดือน", "No sales in 6 months"), tone: "var(--flat)", byValue: true, test: (m) => m === null },
-  { id: "lt1", label: () => tr("น้อยกว่า 1 เดือน", "Under 1 month"), tone: "var(--chart-bad)", byValue: false, test: (m) => m !== null && m < 1 },
-  { id: "m1_3", label: () => tr("1–3 เดือน", "1–3 months"), tone: "var(--chart-good)", byValue: false, test: (m) => m !== null && m >= 1 && m < 3 },
-  { id: "m3_6", label: () => tr("3–6 เดือน", "3–6 months"), tone: "var(--chart-good)", byValue: false, test: (m) => m !== null && m >= 3 && m < 6 },
-  { id: "m6_12", label: () => tr("6–12 เดือน", "6–12 months"), tone: "var(--chart-warn)", byValue: true, test: (m) => m !== null && m >= 6 && m < 12 },
-  { id: "gt12", label: () => tr("มากกว่า 12 เดือน", "Over 12 months"), tone: "var(--chart-bad)", byValue: true, test: (m) => m !== null && m >= 12 },
+  { id: "none", label: () => tr("ไม่มียอดขายใน 6 เดือน", "No sales in 6 months"), tone: "var(--text-muted)", byValue: true, test: (m) => m === null },
+  { id: "lt1", label: () => tr("น้อยกว่า 1 เดือน", "Under 1 month"), tone: "var(--danger)", byValue: false, test: (m) => m !== null && m < 1 },
+  { id: "m1_3", label: () => tr("1–3 เดือน", "1–3 months"), tone: "var(--success)", byValue: false, test: (m) => m !== null && m >= 1 && m < 3 },
+  { id: "m3_6", label: () => tr("3–6 เดือน", "3–6 months"), tone: "var(--success)", byValue: false, test: (m) => m !== null && m >= 3 && m < 6 },
+  { id: "m6_12", label: () => tr("6–12 เดือน", "6–12 months"), tone: "var(--warning)", byValue: true, test: (m) => m !== null && m >= 6 && m < 12 },
+  { id: "gt12", label: () => tr("มากกว่า 12 เดือน", "Over 12 months"), tone: "var(--danger)", byValue: true, test: (m) => m !== null && m >= 12 },
 ];
 
 const LIST_LIMIT = 50;
@@ -146,9 +146,8 @@ export default function StockCoverSection({ onGoToItem }: { onGoToItem: (itemNoR
                     style={{ cursor: "pointer", background: on ? "color-mix(in srgb, var(--accent2) 12%, transparent)" : undefined }}
                     aria-selected={on}
                   >
-                    <td style={{ ...td, fontWeight: on ? 600 : undefined }}>
+                    <td style={{ ...td, color: g.bucket.tone, fontWeight: on ? 600 : undefined }}>
                       {on ? "▸ " : ""}
-                      <span className="trend-dot" style={{ background: g.bucket.tone }} />
                       {g.bucket.label()}
                     </td>
                     <td style={tdNum}>{fmt(g.rows.length)}</td>
@@ -164,8 +163,7 @@ export default function StockCoverSection({ onGoToItem }: { onGoToItem: (itemNoR
 
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem", margin: "0.9rem 0 0.3rem" }}>
           <span style={{ fontSize: "0.78rem" }}>
-            <span className="trend-dot" style={{ background: selected.bucket.tone }} />
-            <b>{selected.bucket.label()}</b>{" "}
+            <span style={{ color: selected.bucket.tone }}>{selected.bucket.label()}</span>{" "}
             <span style={{ color: "var(--text-muted)" }}>
               · {fmt(selected.rows.length)}{" "}
               {selected.bucket.byValue
@@ -210,7 +208,7 @@ export default function StockCoverSection({ onGoToItem }: { onGoToItem: (itemNoR
                     <td style={tdModel} title={d.forModel ?? ""}>{d.forModel || "—"}</td>
                     <td style={tdNum}>{fmt(d.stockQty)}</td>
                     <td style={tdNum}>{fmt(d.avgMonth6 ?? 0, 1)}</td>
-                    <td style={{ ...tdNum, fontWeight: 700 }}>{m === null ? "—" : fmt(m, 1)}</td>
+                    <td style={{ ...tdNum, color: selected.bucket.tone }}>{m === null ? "—" : fmt(m, 1)}</td>
                     <td style={tdNum}>{fmt(d.sumMin ?? 0)}</td>
                     <td style={tdNum}>{d.purchasePrice ? `฿${fmt(stockValue(d))}` : tr("ไม่มีราคา", "No price")}</td>
                   </tr>

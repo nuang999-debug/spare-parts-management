@@ -16,6 +16,7 @@ import { exportSumMinChangeExcel, exportSumMinSheet, exportUsageContinuitySheet 
 // Theme variables, not hex: charts and colored text follow whichever theme is active.
 const GREEN = "var(--success)";
 const RED = "var(--danger)";
+const BLUE = "var(--accent2)";
 const GRAY = "var(--flat)";
 function fmt(n: number, digits = 0): string {
   return n.toLocaleString("en-US", { maximumFractionDigits: digits });
@@ -226,16 +227,16 @@ export default function SummaryTab({ onGoToItem }: { onGoToItem: (itemNoRaw: str
                     </td>
                     <td style={{ padding: "0.45rem 0.4rem", textAlign: "right" }}>{fmt(r.total)}</td>
                     <td style={{ padding: "0.45rem 0.4rem", textAlign: "right" }}>{fmt(r.stockWithMin + r.stockWithoutMin)}</td>
-                    <td style={{ padding: "0.45rem 0.4rem", textAlign: "right" }}>{fmt(r.withMin)}</td>
-                    <td style={{ padding: "0.45rem 0.4rem", textAlign: "right" }}>
+                    <td style={{ padding: "0.45rem 0.4rem", textAlign: "right", color: r.withMin > 0 ? GREEN : RED }}>{fmt(r.withMin)}</td>
+                    <td style={{ padding: "0.45rem 0.4rem", textAlign: "right", color: r.withMin > 0 ? GREEN : RED }}>
                       {fmt(r.stockWithMin)}
                     </td>
                     <td style={{ padding: "0.45rem 0.4rem", textAlign: "right" }}>{fmt(r.withoutMin)}</td>
                     <td style={{ padding: "0.45rem 0.4rem", textAlign: "right" }}>{fmt(r.stockWithoutMin)}</td>
-                    <td style={{ padding: "0.45rem 0.4rem", textAlign: "right", fontWeight: 700 }}>
+                    <td style={{ padding: "0.45rem 0.4rem", textAlign: "right", color: BLUE, fontWeight: 700 }}>
                       {fmt(r.withoutMinStockGt0)}
                     </td>
-                    <td style={{ padding: "0.45rem 0 0.45rem 0.4rem", textAlign: "right" }}>
+                    <td style={{ padding: "0.45rem 0 0.45rem 0.4rem", textAlign: "right", color: r.withMin > 0 ? GREEN : RED }}>
                       {r.total > 0 ? ((r.withMin / r.total) * 100).toFixed(1) : "0.0"}%
                     </td>
                   </tr>
@@ -246,16 +247,16 @@ export default function SummaryTab({ onGoToItem }: { onGoToItem: (itemNoRaw: str
                   <td style={{ padding: "0.5rem 0.4rem 0.2rem", textAlign: "right" }}>
                     {fmt(catMinTotal.stockWithMin + catMinTotal.stockWithoutMin)}
                   </td>
-                  <td style={{ padding: "0.5rem 0.4rem 0.2rem", textAlign: "right" }}>{fmt(catMinTotal.withMin)}</td>
-                  <td style={{ padding: "0.5rem 0.4rem 0.2rem", textAlign: "right" }}>
+                  <td style={{ padding: "0.5rem 0.4rem 0.2rem", textAlign: "right", color: "var(--accent)" }}>{fmt(catMinTotal.withMin)}</td>
+                  <td style={{ padding: "0.5rem 0.4rem 0.2rem", textAlign: "right", color: "var(--accent)" }}>
                     {fmt(catMinTotal.stockWithMin)}
                   </td>
                   <td style={{ padding: "0.5rem 0.4rem 0.2rem", textAlign: "right" }}>{fmt(catMinTotal.withoutMin)}</td>
                   <td style={{ padding: "0.5rem 0.4rem 0.2rem", textAlign: "right" }}>{fmt(catMinTotal.stockWithoutMin)}</td>
-                  <td style={{ padding: "0.5rem 0.4rem 0.2rem", textAlign: "right" }}>
+                  <td style={{ padding: "0.5rem 0.4rem 0.2rem", textAlign: "right", color: BLUE }}>
                     {fmt(catMinTotal.withoutMinStockGt0)}
                   </td>
-                  <td style={{ padding: "0.5rem 0 0.2rem 0.4rem", textAlign: "right" }}>
+                  <td style={{ padding: "0.5rem 0 0.2rem 0.4rem", textAlign: "right", color: "var(--accent)" }}>
                     {catMinTotal.total > 0 ? ((catMinTotal.withMin / catMinTotal.total) * 100).toFixed(1) : "0.0"}%
                   </td>
                 </tr>

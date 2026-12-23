@@ -17,8 +17,8 @@
   --border-strong: #b3b9c6;
 
   --text: #0a0a26;
-  --text-muted: #5b5b5b;
-  --text-muted2: #4e4e4e;
+  --text-muted: #6d6d6d;
+  --text-muted2: #606060;
   --accent: #0d5aa6;
   --accent-hover: #0b4f92;
   --on-accent: #ffffff;
@@ -36,10 +36,10 @@
   --chart-bad: #e8432e;
   --big-accent: #0d5aa6;
   --big-accent2: #0d5aa6;
-  --big-accent3: #2b8448;
-  --big-danger: #df2f19;
-  --big-warning: #946c02;
-  --big-success: #268643;
+  --big-accent3: #319753;
+  --big-danger: #e8432e;
+  --big-warning: #bc8a02;
+  --big-success: #2a964b;
 
   --head-bg: #011b40;
   --head-text: #ffffff;
@@ -58,16 +58,6 @@
   --radius-sm: 4px;
   --radius-md: 5px;
   --radius-lg: 9px;
-
-  --fill-bad: #df2f19;
-  --on-fill-bad: #ffffff;
-  --fill-warn: #f3b303;
-  --on-fill-warn: #14161a;
-  --fill-good: #248241;
-  --on-fill-good: #ffffff;
-  --tint-bad: 20%;
-  --tint-warn: 38%;
-  --tint-good: 22%;
 }
 
 /* Royal Blue */
@@ -81,8 +71,8 @@
   --border-strong: #b9c6da;
 
   --text: #0c0909;
-  --text-muted: #5d5d5e;
-  --text-muted2: #4c4e51;
+  --text-muted: #6c6c6d;
+  --text-muted2: #515356;
   --accent: #0054d0;
   --accent-hover: #004ab7;
   --on-accent: #ffffff;
@@ -101,9 +91,9 @@
   --big-accent: #096cff;
   --big-accent2: #083a8c;
   --big-accent3: #446398;
-  --big-danger: #e1292f;
-  --big-warning: #b55f0d;
-  --big-success: #248648;
+  --big-danger: #e5484d;
+  --big-warning: #e07510;
+  --big-success: #2da659;
 
   --head-bg: #123073;
   --head-text: #ffffff;
@@ -122,16 +112,6 @@
   --radius-sm: 5px;
   --radius-md: 8px;
   --radius-lg: 12px;
-
-  --fill-bad: #e1292f;
-  --on-fill-bad: #ffffff;
-  --fill-warn: #f08c2e;
-  --on-fill-warn: #14161a;
-  --fill-good: #2fae5d;
-  --on-fill-good: #14161a;
-  --tint-bad: 20%;
-  --tint-warn: 38%;
-  --tint-good: 22%;
 }
 
 /* Bright Sky */
@@ -145,8 +125,8 @@
   --border-strong: #bfcad9;
 
   --text: #1a1d29;
-  --text-muted: #545a62;
-  --text-muted2: #474c55;
+  --text-muted: #656c75;
+  --text-muted2: #555b66;
   --accent: #0152cc;
   --accent-hover: #0148b4;
   --on-accent: #ffffff;
@@ -162,12 +142,12 @@
   --chart-good: #09a774;
   --chart-warn: #f19909;
   --chart-bad: #ee4444;
-  --big-accent: #086afe;
-  --big-accent2: #1b6ee7;
-  --big-accent3: #7a52f4;
-  --big-danger: #e51515;
-  --big-warning: #a36706;
-  --big-success: #078059;
+  --big-accent: #458ffe;
+  --big-accent2: #498bec;
+  --big-accent3: #9b7df7;
+  --big-danger: #ee4444;
+  --big-warning: #ca8008;
+  --big-success: #09a271;
 
   --head-bg: #0d6dfe;
   --head-text: #ffffff;
@@ -186,16 +166,6 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 10px;
-
-  --fill-bad: #e51515;
-  --on-fill-bad: #ffffff;
-  --fill-warn: #f19909;
-  --on-fill-warn: #14161a;
-  --fill-good: #09a774;
-  --on-fill-good: #14161a;
-  --tint-bad: 20%;
-  --tint-warn: 38%;
-  --tint-good: 22%;
 }
 
 /* Teal Office */
@@ -209,7 +179,7 @@
   --border-strong: #b9c8cb;
 
   --text: #010410;
-  --text-muted: #5a5c61;
+  --text-muted: #6b6e74;
   --text-muted2: #262d3a;
   --accent: #0e6961;
   --accent-hover: #0c5c55;
@@ -226,11 +196,11 @@
   --chart-good: #2f8235;
   --chart-warn: #f68b2a;
   --chart-bad: #e23b3b;
-  --big-accent: #117f76;
+  --big-accent: #159f93;
   --big-accent2: #015ab3;
   --big-accent3: #9c4bad;
-  --big-danger: #df2929;
-  --big-warning: #b75b08;
+  --big-danger: #e23b3b;
+  --big-warning: #e3710a;
   --big-success: #2f8235;
 
   --head-bg: #fdfdfe;
@@ -250,16 +220,6 @@
   --radius-sm: 5px;
   --radius-md: 8px;
   --radius-lg: 12px;
-
-  --fill-bad: #df2929;
-  --on-fill-bad: #ffffff;
-  --fill-warn: #f68b2a;
-  --on-fill-warn: #14161a;
-  --fill-good: #2f8235;
-  --on-fill-good: #ffffff;
-  --tint-bad: 20%;
-  --tint-warn: 38%;
-  --tint-good: 22%;
 }
 
 /* Fresh Mint */
@@ -273,8 +233,8 @@
   --border-strong: #94c9b0;
 
   --text: #39393a;
-  --text-muted: #545456;
-  --text-muted2: #47464b;
+  --text-muted: #616163;
+  --text-muted2: #56555b;
   --accent: #026439;
   --accent-hover: #025832;
   --on-accent: #ffffff;
@@ -290,12 +250,12 @@
   --chart-good: #0aa763;
   --chart-warn: #fbc20b;
   --chart-bad: #ef5350;
-  --big-accent: #02824a;
-  --big-accent2: #08834e;
+  --big-accent: #03a55e;
+  --big-accent2: #0aa562;
   --big-accent3: #035463;
-  --big-danger: #e31915;
-  --big-warning: #8f6d02;
-  --big-success: #08854f;
+  --big-danger: #ef5350;
+  --big-warning: #b78c03;
+  --big-success: #0aa763;
 
   --head-bg: #cbeddd;
   --head-text: #2b2f2d;
@@ -314,16 +274,6 @@
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
-
-  --fill-bad: #e31915;
-  --on-fill-bad: #ffffff;
-  --fill-warn: #fbc20b;
-  --on-fill-warn: #14161a;
-  --fill-good: #0aa763;
-  --on-fill-good: #14161a;
-  --tint-bad: 20%;
-  --tint-warn: 38%;
-  --tint-good: 22%;
 }
 
 /* Soft Slate */
@@ -337,14 +287,14 @@
   --border-strong: #82838d;
 
   --text: #d2d3da;
-  --text-muted: #bbbcc5;
-  --text-muted2: #d3d3d9;
+  --text-muted: #adaeb9;
+  --text-muted2: #c0c0c9;
   --accent: #8dcde4;
   --accent-hover: #9bd3e7;
   --on-accent: #0b1220;
   --accent2: #8bcdf7;
   --accent3: #a0a1eb;
-  --danger: #ff9191;
+  --danger: #f1b9ba;
   --warning: #f8b821;
   --success: #55da95;
   --flat: #adaeb9;
@@ -354,12 +304,12 @@
   --chart-good: #24a562;
   --chart-warn: #d49707;
   --chart-bad: #dc4f51;
-  --big-accent: #43acd3;
-  --big-accent2: #35a7f1;
-  --big-accent3: #9898e9;
-  --big-danger: #ff7b7b;
+  --big-accent: #30a2cc;
+  --big-accent2: #229ff0;
+  --big-accent3: #7677e2;
+  --big-danger: #dc4f51;
   --big-warning: #d49707;
-  --big-success: #28b66c;
+  --big-success: #24a562;
 
   --head-bg: #252531;
   --head-text: #d2d3da;
@@ -378,16 +328,6 @@
   --radius-sm: 10px;
   --radius-md: 16px;
   --radius-lg: 20px;
-
-  --fill-bad: #d73538;
-  --on-fill-bad: #ffffff;
-  --fill-warn: #d49707;
-  --on-fill-warn: #14161a;
-  --fill-good: #1d844e;
-  --on-fill-good: #ffffff;
-  --tint-bad: 29%;
-  --tint-warn: 18%;
-  --tint-good: 22%;
 }
 
 /* Midnight Cyan */
@@ -401,7 +341,7 @@
   --border-strong: #46587a;
 
   --text: #eef5fb;
-  --text-muted: #9aa1b1;
+  --text-muted: #8e96a8;
   --text-muted2: #c3cbd3;
   --accent: #01f3fc;
   --accent-hover: #1ff4fc;
@@ -409,20 +349,20 @@
   --accent2: #33ade5;
   --accent3: #b568fb;
   --danger: #ff7478;
-  --warning: #ffb020;
+  --warning: #fc791f;
   --success: #0dba81;
   --flat: #8e96a8;
 
   --chart-1: #21a6e3;
   --chart-2: #7374f2;
   --chart-good: #0dba81;
-  --chart-warn: #ffb020;
+  --chart-warn: #fc7315;
   --chart-bad: #ff5a5f;
   --big-accent: #01f3fc;
   --big-accent2: #21a6e3;
-  --big-accent3: #ad59fb;
+  --big-accent3: #ab54fb;
   --big-danger: #ff5a5f;
-  --big-warning: #ffb020;
+  --big-warning: #fc7315;
   --big-success: #0dba81;
 
   --head-bg: #0d1525;
@@ -442,16 +382,6 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 10px;
-
-  --fill-bad: #ff5a5f;
-  --on-fill-bad: #14161a;
-  --fill-warn: #ffb020;
-  --on-fill-warn: #14161a;
-  --fill-good: #0dba81;
-  --on-fill-good: #14161a;
-  --tint-bad: 34%;
-  --tint-warn: 41%;
-  --tint-good: 30%;
 }
 
 /* Midnight Orange */
@@ -465,7 +395,7 @@
   --border-strong: #4a566e;
 
   --text: #faffff;
-  --text-muted: #99a0ae;
+  --text-muted: #828b9c;
   --text-muted2: #bcc3cb;
   --accent: #fc7214;
   --accent-hover: #fc8330;
@@ -473,20 +403,20 @@
   --accent2: #06a5fe;
   --accent3: #9c74f6;
   --danger: #f47882;
-  --warning: #ffd045;
+  --warning: #fbb034;
   --success: #0cba82;
   --flat: #828b9c;
 
   --chart-1: #fc7214;
   --chart-2: #01a3fe;
   --chart-good: #0cba82;
-  --chart-warn: #ffd045;
+  --chart-warn: #fbb034;
   --chart-bad: #f04452;
   --big-accent: #fc7214;
   --big-accent2: #01a3fe;
-  --big-accent3: #956af5;
+  --big-accent3: #8b5cf4;
   --big-danger: #f04452;
-  --big-warning: #ffd045;
+  --big-warning: #fbb034;
   --big-success: #0cba82;
 
   --head-bg: #111724;
@@ -506,16 +436,6 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 10px;
-
-  --fill-bad: #e41223;
-  --on-fill-bad: #ffffff;
-  --fill-warn: #ffd045;
-  --on-fill-warn: #14161a;
-  --fill-good: #0cba82;
-  --on-fill-good: #14161a;
-  --tint-bad: 34%;
-  --tint-warn: 38%;
-  --tint-good: 30%;
 }
 
 /* ---------- parts whose colors a theme sets as a group ---------- */
@@ -535,105 +455,6 @@
 .sum-sec,
 .items-table-wrap {
   box-shadow: var(--card-shadow);
-}
-
-/* ---------- data text: neutral ink on a colored fill ----------
-   As in the reference dashboards: figures in a table are always the plain text color, and status is
-   carried by the cell's fill or a solid badge. Colored digits on a tint of the same color blended
-   together and hid the numbers people decide on. */
-
-.hist-high,
-.hist-low,
-.hist-spike,
-.next-cell,
-.next-cell.tone-ok,
-.next-cell.tone-warn,
-.next-cell.tone-danger,
-.sum-min-cell,
-.avg-month6-cell {
-  color: var(--text);
-}
-
-/* Past sales are background information, so they are tinted at about half the strength of a
-   projected shortage: a slow month must not look as urgent as stock falling below Sum MIN. */
-.hist-high {
-  background: color-mix(in srgb, var(--chart-good) calc(var(--tint-good) * 0.6), transparent);
-}
-
-.hist-low {
-  background: color-mix(in srgb, var(--chart-bad) calc(var(--tint-bad) * 0.45), transparent);
-}
-
-.next-cell.tone-danger {
-  background: color-mix(in srgb, var(--chart-bad) var(--tint-bad), transparent);
-}
-
-.hist-spike,
-.next-cell.tone-warn {
-  background: color-mix(in srgb, var(--chart-warn) var(--tint-warn), transparent);
-}
-
-.hist-spike,
-.next-cell.tone-danger {
-  font-weight: 700;
-}
-
-.sum-min-cell {
-  background: var(--card2);
-}
-
-/* status badges: solid for what needs action, outlined for the rest */
-.badge-danger,
-.shortage-cell.now,
-.spike-badge.so-badge {
-  color: var(--on-fill-bad);
-  background: var(--fill-bad);
-  border-color: var(--fill-bad);
-}
-
-.badge-warn,
-.shortage-cell.soon {
-  color: var(--on-fill-warn);
-  background: var(--fill-warn);
-  border-color: var(--fill-warn);
-}
-
-.badge-ok {
-  color: var(--text);
-  background: transparent;
-  border-color: var(--chart-good);
-}
-
-.shortage-cell.later {
-  color: var(--text);
-  background: var(--card2);
-  border: 1px solid var(--border-strong);
-}
-
-.spike-badge:not(.so-badge) {
-  color: var(--text);
-  background: color-mix(in srgb, var(--chart-warn) var(--tint-warn), transparent);
-  border-color: var(--chart-warn);
-}
-
-.prov-badge {
-  color: var(--text);
-}
-
-.plan-timeline .timeline-tab.trigger,
-.plan-timeline .timeline-tab.trigger * {
-  color: var(--on-fill-bad);
-}
-
-.plan-timeline .timeline-tab.trigger {
-  background: var(--fill-bad);
-  border-color: var(--fill-bad);
-}
-
-/* filter boxes and PR inputs read as fields, not as more tinted cells */
-.items-table :is(td, th) :is(input, select),
-.items-table thead tr.frow th :is(input, select) {
-  background: var(--card);
 }
 
 /* side menu */
