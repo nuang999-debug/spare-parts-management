@@ -10,6 +10,7 @@ import { errorHandler } from "./middleware/errorHandler";
 import { authRouter } from "./routes/auth";
 import { importRouter } from "./routes/admin/import";
 import { itemsRouter } from "./routes/items";
+import { salesRouter } from "./routes/sales";
 import { auditRouter } from "./routes/audit";
 import { packingRulesRouter } from "./routes/admin/packingRules";
 import { usersRouter } from "./routes/admin/users";
@@ -51,6 +52,7 @@ app.get("/api/health", (_req, res) => {
 app.use("/api/auth", authRouter);
 app.use("/api/admin/import", importRouter);
 app.use("/api/items", itemsRouter);
+app.use("/api/sales", salesRouter);
 app.use("/api/audit", auditRouter);
 app.use("/api/admin/packing-rules", packingRulesRouter);
 app.use("/api/admin/users", usersRouter);

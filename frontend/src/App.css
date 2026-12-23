@@ -715,7 +715,8 @@ select:focus {
   font-family: var(--font-mono);
 }
 
-.chg-item:hover {
+.chg-item:hover,
+.sales-row:hover td {
   background: color-mix(in srgb, var(--accent2) 8%, transparent);
 }
 
@@ -1983,4 +1984,9 @@ h2 + p {
   color: var(--text-muted2);
   font-size: 0.83rem;
   margin: 0 0 1.1rem;
+}
+
+/* Sales tab chart: keep the keyboard focus ring, drop the frame a mouse click leaves behind. */
+.sales-chart *:focus:not(:focus-visible) {
+  outline: none;
 }
