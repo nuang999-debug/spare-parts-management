@@ -1990,3 +1990,11 @@ h2 + p {
 .sales-chart *:focus:not(:focus-visible) {
   outline: none;
 }
+
+/* Explanation line under a small summary number (Sales tab). */
+.mini-desc {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+  line-height: 1.4;
+}

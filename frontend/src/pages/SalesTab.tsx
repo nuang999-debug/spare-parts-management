@@ -130,6 +130,7 @@ export default function SalesTab({ onGoToItem }: { onGoToItem: (itemNoRaw: strin
 
   const nim = data.notInMin;
   const nimTop = regularOnly ? nim.topRegular : nim.topAll;
+  const period = `${view.rows[0].label} – ${view.rows[CURRENT_MONTH - 1].label}`;
   const nimShare = nim.totalQty12 > 0 ? (nim.qty12 / nim.totalQty12) * 100 : 0;
   const lastChange = view.prev && view.prev.total > 0 ? ((view.last.total - view.prev.total) / view.prev.total) * 100 : 0;
   const avg6Change = view.avg12 > 0 ? ((view.avg6 - view.avg12) / view.avg12) * 100 : 0;
@@ -327,20 +328,40 @@ export default function SalesTab({ onGoToItem }: { onGoToItem: (itemNoRaw: strin
             <div className="mini-kc">
               <div className="sum-kl">{tr("พาร์ทที่มียอดขาย", "Parts with sales")}</div>
               <div className="sum-kv" style={{ fontSize: "1rem" }}>{fmt(nim.skus)}</div>
+              <div className="mini-desc">
+                {tr(
+                  `รหัสพาร์ทที่ไม่มี Sum MIN แต่ขายได้อย่างน้อย 1 ชิ้น ในช่วง ${period}`,
+                  `Part numbers with no Sum MIN that sold at least 1 piece in ${period}`
+                )}
+              </div>
             </div>
             <div className="mini-kc">
               <div className="sum-kl">{tr("ยอดขาย 12 เดือน", "12-month sales")}</div>
               <div className="sum-kv" style={{ fontSize: "1rem" }}>
                 {fmt(nim.qty12)} <span style={{ fontSize: "0.75rem", color: "var(--danger)" }}>({nimShare.toFixed(0)}% {tr("ของทั้งหมด", "of all")})</span>
               </div>
+              <div className="mini-desc">
+                {tr(
+                  `จำนวนชิ้นที่กลุ่มนี้ขายได้ จากยอดขายทั้งหมด ${fmt(nim.totalQty12)} ชิ้น (อีก ${(100 - nimShare).toFixed(0)}% มาจากพาร์ทที่มี Sum MIN)`,
+                  `Pieces this group sold, out of ${fmt(nim.totalQty12)} sold in total (the other ${(100 - nimShare).toFixed(0)}% came from parts with a Sum MIN)`
+                )}
+              </div>
             </div>
             <div className="mini-kc">
               <div className="sum-kl">{tr(`ขายประจำ ≥${nim.regularMinMonths}/12 เดือน`, `Regular ≥${nim.regularMinMonths}/12 months`)}</div>
               <div className="sum-kv" style={{ fontSize: "1rem", color: "var(--warning)" }}>{fmt(nim.regular)}</div>
+              <div className="mini-desc">
+                {tr(
+                  `พาร์ทที่ขายได้อย่างน้อย ${nim.regularMinMonths} จาก 12 เดือน เป็นสินค้าขายสม่ำเสมอ ควรพิจารณาตั้ง Sum MIN ก่อน`,
+                  `Parts that sold in at least ${nim.regularMinMonths} of 12 months, steady sellers worth a Sum MIN first`
+                )}
+              </div>
             </div>
           </div>
           <div style={{ fontSize: "0.72rem", color: "var(--text-muted)", marginBottom: "0.3rem" }}>
-            {tr("10 อันดับแรก เรียงตามยอดขาย 12 เดือน · คลิกเพื่อเปิดในตารางวางแผน", "Top 10 by 12-month sales · click to open in the planning table")}
+            {regularOnly
+              ? tr(`10 อันดับแรกของกลุ่มขายประจำ เรียงตามยอดขาย 12 เดือน · ปุ่มด้านบนเลือกกลุ่มของตารางนี้และไฟล์ Excel · คลิกพาร์ทเพื่อเปิดในตารางวางแผน`, "Top 10 regular sellers by 12-month sales · the buttons above pick the group for this table and the Excel file · click a part to open it in the planning table")
+              : tr(`10 อันดับแรกของทั้งหมด เรียงตามยอดขาย 12 เดือน · ปุ่มด้านบนเลือกกลุ่มของตารางนี้และไฟล์ Excel · คลิกพาร์ทเพื่อเปิดในตารางวางแผน`, "Top 10 of all by 12-month sales · the buttons above pick the group for this table and the Excel file · click a part to open it in the planning table")}
           </div>
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.76rem" }}>
